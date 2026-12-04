@@ -1,79 +1,295 @@
-﻿<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Copyright (c) 2026 SolPulseData. All Rights Reserved. -->
-<title>SolPulseData - On-Chain Solana Telemetry API</title>
-<meta name="description" content="Computed Solana market telemetry from verified Raydium V4 on-chain vault state. Telemetry only, not financial advice.">
+<title>SolPulseData: pay-per-call crypto telemetry for AI agents (x402)</title>
 <link rel="canonical" href="https://solpulsedata.github.io/">
+<meta name="description" content="Five x402 endpoints for AI agents: SOL movers, change-detection delta, support/resistance levels, dip scan and BTC halving cycle. From $0.005 USDC per call on Base or Solana. No account, no API key.">
 <style>
   :root {
-    --bg: #0b0f14; --panel: #131a22; --text: #e6edf3; --muted: #8b98a5;
-    --accent: #3ddc97; --warn: #f0b429; --line: #22303d;
+    --bg: #0b0f14; --panel: #121821; --panel2: #18202b; --line: #243040;
+    --text: #e6edf3; --muted: #8b98a8; --accent: #14f195; --accent2: #9945ff; --warn: #f5b942;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   }
   @media (prefers-color-scheme: light) {
-    :root { --bg: #f6f8fa; --panel: #ffffff; --text: #111820; --muted: #5b6774; --accent: #0f8a5f; --warn: #8a5a00; --line: #d8dee4; }
+    :root { --bg: #f7f9fb; --panel: #ffffff; --panel2: #f0f3f7; --line: #d9e0e8; --text: #111820; --muted: #5a6675; --accent: #0a8f5a; --accent2: #6a2fd6; --warn: #9a6400; }
   }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 56px; }
-  h1 { font-size: 1.9rem; margin: 0 0 8px; }
-  h2 { font-size: 1.2rem; margin: 32px 0 12px; }
-  p { margin: 0 0 12px; }
-  .muted { color: var(--muted); }
-  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  code { font-family: ui-monospace, Consolas, monospace; font-size: 0.9em; word-break: break-all; }
-  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); font-size: 0.8rem; color: var(--muted); }
-  .ok { color: var(--accent); }
-  .warn { color: var(--warn); }
-  pre { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; font-size: 0.85rem; }
-  footer { margin-top: 40px; font-size: 0.85rem; color: var(--muted); }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   a { color: var(--accent); }
-  @media (max-width: 640px) { th:nth-child(3), td:nth-child(3) { display: none; } }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 56px 0 32px; border-bottom: 1px solid var(--line); }
+  .brand { font-family: var(--mono); font-size: 14px; color: var(--muted); letter-spacing: .04em; }
+  .brand b { color: var(--accent); }
+  h1 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.15; margin: 12px 0 14px; letter-spacing: -.01em; }
+  .lede { font-size: 18px; color: var(--muted); max-width: 720px; margin: 0; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; padding: 0; list-style: none; }
+  .pills li { font-size: 13px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #04110b; }
+  section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 24px; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 22px; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--panel2); }
+  tr:last-child td { border-bottom: 0; }
+  td.price { font-family: var(--mono); white-space: nowrap; color: var(--accent); font-weight: 600; }
+  code, pre { font-family: var(--mono); font-size: 13.5px; }
+  td code { white-space: nowrap; }
+  .tablewrap { overflow-x: auto; }
+  .assets { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; padding: 0; list-style: none; margin: 0; }
+  .assets li { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; text-align: center; font-family: var(--mono); font-weight: 700; font-size: 18px; }
+  .assets li span { display: block; font: 12px system-ui, sans-serif; color: var(--muted); font-weight: 400; margin-top: 4px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: -1px; }
+  .tabs button { font: 600 13px var(--mono); padding: 9px 13px; background: var(--panel2); color: var(--muted); border: 1px solid var(--line); border-bottom: 0; border-radius: 8px 8px 0 0; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--panel); color: var(--accent); }
+  .codebox { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 0 10px 10px 10px; }
+  .codebox.plain { border-radius: 10px; }
+  pre { margin: 0; padding: 18px; overflow-x: auto; line-height: 1.5; }
+  .copy { position: absolute; top: 10px; right: 10px; font: 12px system-ui, sans-serif; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); cursor: pointer; }
+  .note { font-size: 14px; color: var(--muted); margin-top: 12px; }
+  .callout { border-left: 3px solid var(--warn); background: var(--panel); padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 14px; margin-top: 16px; }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .steps li { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px 16px 52px; position: relative; }
+  .steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 16px; top: 14px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent2); color: #fff; font: 700 13px/24px system-ui; text-align: center; }
+  footer { padding: 32px 0 56px; color: var(--muted); font-size: 14px; }
+  footer p { margin: 6px 0; }
+  .hidden { display: none; }
 </style>
 </head>
 <body>
-<main>
-  <h1>SolPulseData</h1>
-  <p class="muted">On-chain Solana telemetry, computed from verified Raydium V4 pool vaults. Built for people and for machine agents.</p>
 
-  <div class="panel">
-    <p><strong>API status:</strong> <span id="status" class="muted">checking...</span></p>
-    <p class="muted" id="status-detail"></p>
+<header>
+  <div class="wrap">
+    <div class="brand"><b>SolPulseData</b> · x402 telemetry API</div>
+    <h1>Crypto market telemetry your AI agent pays for per call</h1>
+    <p class="lede">Five HTTP endpoints for SOL momentum, change detection, support/resistance levels, dip scans and the Bitcoin halving cycle. You pay per request in USDC over <a href="https://www.x402.org/">x402</a>, from $0.005. No account, no API key, no subscription.</p>
+    <ul class="pills" aria-label="Key facts">
+      <li>x402 v2</li>
+      <li>USDC on Base</li>
+      <li>USDC on Solana</li>
+      <li>From $0.005 / call</li>
+      <li>Free discovery: <code>/v1/discovery</code></li>
+    </ul>
+    <div class="cta">
+      <a class="btn primary" href="#endpoints">See endpoints</a>
+      <a class="btn" href="#mcp">Use from Claude / Cursor (MCP)</a>
+      <a class="btn" href="https://solpulsedata.duckdns.org/openapi.json">openapi.json</a>
+    </div>
   </div>
+</header>
 
-  <h2>Endpoints</h2>
-  <table>
-    <thead><tr><th>Route</th><th>What it returns</th><th>Price</th></tr></thead>
-    <tbody>
-      <tr><td><code>GET /v1/sample</code></td><td>Static schema example. Not live data.</td><td><span class="pill">Free</span></td></tr>
-      <tr><td><code>GET /v1/levels?symbol=SOL</code></td><td>Live price, floor, ceiling, RSI-14, SMA-200, and dip score for a verified asset.</td><td><span class="pill">0.01 USDC</span></td></tr>
-      <tr><td><code>GET /v1/dipscan?min_score=60</code></td><td>Verified assets inside a computed dip zone, ranked by score.</td><td><span class="pill">0.02 USDC</span></td></tr>
-      <tr><td><code>GET /v1/cycle</code></td><td>Bitcoin halving timing from a 10-minute average block interval model.</td><td><span class="pill">0.005 USDC</span></td></tr>
-    </tbody>
-  </table>
+<main>
+<section id="endpoints">
+  <div class="wrap">
+    <h2>Endpoints</h2>
+    <p class="sub">Base URL: <code>https://solpulsedata.duckdns.org</code>. Every paid route answers an unpaid request with HTTP 402 and its payment options.</p>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th>Route</th><th>Price (USDC)</th><th>What it returns</th><th>Use it when</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>GET /v1/solana-movers</code></td><td class="price">$0.005</td>
+          <td>SOL on-chain momentum (Raydium V4 vault price) plus all 7 tracked assets ranked by how unusual their live 1h move is (z-score vs 72 hourly returns). Snapshot at most 15 s old.</td>
+          <td>Cheapest broad first look: is anything moving?</td>
+        </tr>
+        <tr>
+          <td><code>GET /v1/delta?symbol=SOL&amp;window=1m</code></td><td class="price">$0.005</td>
+          <td>Did one asset move or change dip bucket since 1, 5 or 15 minutes ago (or a Unix <code>since</code>)? Returns <code>changed</code>, <code>price_delta_pct</code>, <code>dip_bucket</code>, <code>trigger_reason</code>.</td>
+          <td>Polling loops: call levels only when <code>changed</code> is true.</td>
+        </tr>
+        <tr>
+          <td><code>GET /v1/levels?symbol=SOL</code></td><td class="price">$0.01</td>
+          <td>Spot price, 72-candle (1h) floor and ceiling, RSI-14, SMA-200 and a 0–100 dip score.</td>
+          <td>Before a spot entry or exit on one asset.</td>
+        </tr>
+        <tr>
+          <td><code>GET /v1/dipscan?min_score=60</code></td><td class="price">$0.02</td>
+          <td>All tracked assets currently inside a computed dip zone, ranked by dip score.</td>
+          <td>One call instead of seven levels calls.</td>
+        </tr>
+        <tr>
+          <td><code>GET /v1/cycle</code></td><td class="price">$0.02</td>
+          <td>Bitcoin halving cycle: last and next halving block, days since and to, cycle progress %.</td>
+          <td>Reasoning about where BTC is in its 4-year cycle.</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Discovery is free: <a href="https://solpulsedata.duckdns.org/v1/discovery"><code>/v1/discovery</code></a>, <a href="https://solpulsedata.duckdns.org/.well-known/x402"><code>/.well-known/x402</code></a>, <a href="https://solpulsedata.duckdns.org/openapi.json"><code>/openapi.json</code></a>, <a href="https://solpulsedata.duckdns.org/llms.txt"><code>/llms.txt</code></a>. Requests that fail validation (bad symbol, bad window) are not settled, so they aren't charged.</p>
+  </div>
+</section>
 
-  <h2>Static sample payload (schema preview only)</h2>
-  <div class="panel"><pre id="sample">loading...</pre></div>
+<section id="assets">
+  <div class="wrap">
+    <h2>Tracked assets</h2>
+    <p class="sub">SOL is priced on-chain from Raydium V4 vaults. The others use public USD spot.</p>
+    <ul class="assets">
+      <li>SOL<span>Solana</span></li>
+      <li>BTC<span>Bitcoin</span></li>
+      <li>ETH<span>Ethereum</span></li>
+      <li>XRP<span>XRP</span></li>
+      <li>DOGE<span>Dogecoin</span></li>
+      <li>LINK<span>Chainlink</span></li>
+      <li>ADA<span>Cardano</span></li>
+    </ul>
+  </div>
+</section>
 
-  <h2>Current status of payments</h2>
-  <p class="warn">x402 v2 payment enforcement is active on Solana Mainnet (<code>solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp</code>) via PayAI (<code>https://facilitator.payai.network</code>). Paid routes require USDC (<code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code>) sent to <code>EdW5Po6qGC3KxcAyugYHrBC891ctL54UMseWaqaLugV6</code>: <code>0.01 USDC</code> (<code>/v1/levels</code>), <code>0.02 USDC</code> (<code>/v1/dipscan</code>), and <code>0.005 USDC</code> (<code>/v1/cycle</code>).</p>
+<section id="samples">
+  <div class="wrap">
+    <h2>Sample responses</h2>
+    <p class="sub">Illustrative values from the server's published examples, shortened. Live responses also include <code>methodology</code>, <code>data_source</code>, <code>timestamp</code> and <code>disclaimer</code>.</p>
+    <div class="tabs" role="tablist" aria-label="Sample responses">
+      <button role="tab" aria-selected="true" aria-controls="s-movers" id="t-movers">movers</button>
+      <button role="tab" aria-selected="false" aria-controls="s-delta" id="t-delta">delta</button>
+      <button role="tab" aria-selected="false" aria-controls="s-levels" id="t-levels">levels</button>
+      <button role="tab" aria-selected="false" aria-controls="s-dipscan" id="t-dipscan">dipscan</button>
+      <button role="tab" aria-selected="false" aria-controls="s-cycle" id="t-cycle">cycle</button>
+    </div>
+    <div class="codebox">
+      <button class="copy" type="button">Copy</button>
+<pre role="tabpanel" id="s-movers" aria-labelledby="t-movers">{
+  "as_of": "2026-12-03T12:00:00+00:00",
+  "refresh_seconds": 15,
+  "age_seconds": 3.2,
+  "sol": {
+    "symbol": "SOL", "source": "solana_rpc_raydium_v4_verified",
+    "price_usd": 72.45, "change_1h_pct": 1.84, "change_4h_pct": 3.12, "change_24h_pct": -2.4,
+    "return_zscore": 2.31, "realized_vol_24h_pct": 0.62, "direction": "up", "anomaly": true
+  },
+  "ranked": [
+    { "symbol": "SOL", "price_usd": 72.45, "change_1h_pct": 1.84, "return_zscore": 2.31, "anomaly": true },
+    { "symbol": "BTC", "price_usd": 97250.5, "change_1h_pct": 0.21, "return_zscore": 0.48, "anomaly": false }
+  ],
+  "anomalies": ["SOL"]
+}</pre>
+<pre role="tabpanel" id="s-delta" aria-labelledby="t-delta" class="hidden">{
+  "symbol": "SOL", "window": "1m", "since": null,
+  "price_usd": 72.45,
+  "reference_source": "live_buffer", "elapsed_seconds": 60,
+  "price_delta_pct": -0.41, "threshold_pct": 0.25,
+  "dip_bucket": "ELEVATED", "dip_bucket_prev": "MODERATE",
+  "changed": true,
+  "trigger_reason": "price_move_down",
+  "next_recommended_route": "/v1/levels?symbol=SOL",
+  "related_routes": [
+    { "path": "/v1/levels?symbol=SOL", "price_usdc": "0.01" },
+    { "path": "/v1/dipscan?min_score=60", "price_usdc": "0.02" }
+  ]
+}</pre>
+<pre role="tabpanel" id="s-levels" aria-labelledby="t-levels" class="hidden">{
+  "symbol": "SOL",
+  "price_usdc": 72.45,
+  "floor": 68.1,
+  "ceiling": 79.8,
+  "rsi_14": 34.2,
+  "sma_200": 70.858,
+  "dip_score": 68,
+  "warmup_complete": true
+}</pre>
+<pre role="tabpanel" id="s-dipscan" aria-labelledby="t-dipscan" class="hidden">{
+  "tracked_symbols": ["SOL", "BTC", "ETH", "XRP", "DOGE", "LINK", "ADA"],
+  "min_dip_score": 60,
+  "count": 6,
+  "results": [
+    {
+      "symbol": "XRP", "price_usdc": 0.9232,
+      "floor": 0.9203, "ceiling": 0.9603,
+      "distance_to_floor_pct": 0.31, "distance_to_ceiling_pct": 4.02,
+      "rsi_14": 35.71, "sma_200": 0.939252, "above_sma_200": false,
+      "dip_score": 77
+    }
+  ]
+}</pre>
+<pre role="tabpanel" id="s-cycle" aria-labelledby="t-cycle" class="hidden">{
+  "asset": "BTC",
+  "last_halving_block": 840000,
+  "next_halving_block": 1050000,
+  "days_since_last_halving": 957,
+  "estimated_days_to_next_halving": 501,
+  "cycle_progress_pct": 65.6,
+  "method": "Fixed block-interval estimate anchored at block 840,000, 10-minute average block time."
+}</pre>
+    </div>
+  </div>
+</section>
 
-  <h2>Methodology and limits</h2>
-  <p>Prices come from Raydium V4 pool vaults that are checked on-chain for owner and mint before use. Hourly candles are recorded by SolPulseData's own collector, so history starts when the collector starts. RSI-14 needs 15 candles and SMA-200 needs 200. Until those warmups finish, the fields show <code>null</code>.</p>
+<section id="how">
+  <div class="wrap">
+    <h2>How paying works</h2>
+    <p class="sub">Standard x402: any x402 client library handles these steps for you.</p>
+    <ol class="steps">
+      <li>Call a route. It answers <strong>402 Payment Required</strong> with a <code>PAYMENT-REQUIRED</code> header listing the price, network and payee.</li>
+      <li>Your client signs a USDC authorization for that exact amount on Base or Solana. Your wallet pays no gas.</li>
+      <li>Retry with the <code>PAYMENT-SIGNATURE</code> header. You get the JSON and a <code>PAYMENT-RESPONSE</code> receipt.</li>
+    </ol>
+    <p class="note" style="margin-top:18px">Try the free part from a terminal:</p>
+    <div class="codebox plain">
+      <button class="copy" type="button">Copy</button>
+<pre>curl -i "https://solpulsedata.duckdns.org/v1/delta?symbol=SOL"   # returns 402 + payment options, nothing charged</pre>
+    </div>
+  </div>
+</section>
 
-  <h2>For machine agents</h2>
-  <p>Discovery files: <a href="openapi.json">openapi.json</a>, <a href="llms.txt">llms.txt</a>, <a href="https://solpulsedata.github.io/.well-known/x402.json">.well-known/x402.json</a>.</p>
-
-  <footer>
-    <p><strong>Computed market telemetry and historical technical indicators only. Not financial, investment, or trading advice.</strong></p>
-    <p>Copyright (c) 2026 SolPulseData. All Rights Reserved. <a href="terms.html">Terms of Service</a></p>
-  </footer>
+<section id="mcp">
+  <div class="wrap">
+    <h2>Use it from Claude, Cursor or any MCP client</h2>
+    <p class="sub"><code>solpulsedata-mcp</code> exposes the five routes as agent tools (<code>get_solana_movers</code>, <code>get_asset_delta</code>, <code>get_crypto_levels</code>, <code>scan_crypto_dips</code>, <code>get_btc_halving_cycle</code>) plus a free <code>get_service_info</code>. It handles the 402 payment for you.</p>
+    <div class="codebox plain">
+      <button class="copy" type="button">Copy</button>
+<pre>{
+  "mcpServers": {
+    "solpulsedata": {
+      "command": "npx",
+      "args": ["-y", "solpulsedata-mcp"],
+      "env": {
+        "SOLPULSE_EVM_PRIVATE_KEY": "0x...",
+        "SOLPULSE_SESSION_BUDGET_USDC": "1.00"
+      }
+    }
+  }
+}</pre>
+    </div>
+    <p class="note">Put this in <code>claude_desktop_config.json</code> or <code>.cursor/mcp.json</code>. Without <code>SOLPULSE_EVM_PRIVATE_KEY</code>, the paid tools only show their price and nothing is charged.</p>
+    <div class="callout">
+      <strong>Spending limits.</strong> Use a dedicated hot wallet holding only a few dollars of USDC on Base. The key stays on your machine. Each call is capped by <code>SOLPULSE_MAX_USDC_PER_CALL</code> (default 0.05), and total spend per session by <code>SOLPULSE_SESSION_BUDGET_USDC</code> (default 1.00). Payment goes only to the SolPulseData payee <code>0x6FB695D8B0d318686726681d39D8D7303BAC80f4</code>.
+    </div>
+  </div>
+</section>
 </main>
-<script src="app.js"></script>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Contact:</strong> <a href="mailto:solpulsedata@proton.me">solpulsedata@proton.me</a></p>
+    <p>Computed market telemetry and historical technical indicators only. Not financial, investment, or trading advice.</p>
+    <p><a href="terms.html">Terms</a> · <a href="llms.txt">llms.txt</a> · <a href="https://solpulsedata.duckdns.org/.well-known/x402">x402 manifest</a> · <a href="https://github.com/solpulsedata/solpulsedata-mcp">solpulsedata-mcp on GitHub</a></p>
+    <p>© <span id="yr">2026</span> SolPulseData</p>
+  </div>
+</footer>
+
+<script>
+  // Sample-response tabs
+  const tabs = document.querySelectorAll('.tabs [role="tab"]');
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    tabs.forEach((o) => {
+      const on = o === t;
+      o.setAttribute('aria-selected', String(on));
+      document.getElementById(o.getAttribute('aria-controls')).classList.toggle('hidden', !on);
+    });
+  }));
+  // Copy buttons: copy the visible <pre> in the same box
+  document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', async () => {
+    const pre = [...b.parentElement.querySelectorAll('pre')].find((p) => !p.classList.contains('hidden'));
+    try { await navigator.clipboard.writeText(pre.innerText); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select & copy'; }
+    setTimeout(() => (b.textContent = 'Copy'), 1500);
+  }));
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
-
-
