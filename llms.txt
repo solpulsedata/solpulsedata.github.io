@@ -62,3 +62,9 @@ Use the five paid routes as gates an autonomous agent passes before it executes 
 - MCP config for Claude Desktop, Cursor, Windsurf (npx -y solpulsedata-mcp): https://github.com/solpulsedata/solpulsedata-mcp/blob/main/examples/claude_cursor_mcp.json
 - Python buyer loop (delta every 5 min, levels/dipscan on trigger, daily budget cap): https://github.com/solpulsedata/solpulsedata-mcp/blob/main/examples/x402_buyer_loop.py
 - Pre-Trade Safety Gate system prompt for agents: https://github.com/solpulsedata/solpulsedata-mcp/blob/main/examples/agent_system_prompt.md
+
+## Payment troubleshooting (x402 v2 only)
+- Pay with the PAYMENT-SIGNATURE header (base64 x402 v2 payload). A request with only the v1 X-PAYMENT header is rejected with code LEGACY_V1_HEADER_UNSUPPORTED.
+- The v2 payload must include the accepted requirement copied from the 402 accepts[] entry you chose (scheme "exact", network, asset, amount, payTo). A payload without them is rejected with UNSUPPORTED_NETWORK_OR_ASSET.
+- Supported: network eip155:8453 with Base USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, or network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp with Solana USDC EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v. Amount must equal amount_atomic for the route.
+- Working clients: @x402/fetch with @x402/evm (Node) or the Python x402 package with register_exact_evm_client; see https://github.com/solpulsedata/solpulsedata-mcp/tree/main/examples
