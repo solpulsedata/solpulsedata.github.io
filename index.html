@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SolPulseData: pay-per-call crypto telemetry for AI agents (x402)</title>
 <link rel="canonical" href="https://solpulsedata.github.io/">
-<meta name="description" content="Five x402 endpoints for AI agents: SOL movers, change-detection delta, support/resistance levels, dip scan and BTC halving cycle. From $0.005 USDC per call on Base or Solana. No account, no API key.">
+<meta name="description" content="Pre-trade safety and dip verification gates for AI agents over x402: SOL movers, change-detection delta, support/resistance levels, dip scan and BTC halving cycle. From $0.005 USDC per call on Base or Solana. No account, no API key.">
 <style>
   :root {
     --bg: #0b0f14; --panel: #121821; --panel2: #18202b; --line: #243040;
@@ -67,7 +67,7 @@
   <div class="wrap">
     <div class="brand"><b>SolPulseData</b> · x402 telemetry API</div>
     <h1>Crypto market telemetry your AI agent pays for per call</h1>
-    <p class="lede">Five HTTP endpoints for SOL momentum, change detection, support/resistance levels, dip scans and the Bitcoin halving cycle. You pay per request in USDC over <a href="https://www.x402.org/">x402</a>, from $0.005. No account, no API key, no subscription.</p>
+    <p class="lede"><strong>Pre-Trade Safety &amp; Dip Verification Gates</strong> for autonomous agents: check the 72-candle floor, RSI-14, SMA-200 and dip score before executing a swap. Five HTTP endpoints for SOL momentum, change detection, support/resistance levels, dip scans and the Bitcoin halving cycle. You pay per request in USDC over <a href="https://www.x402.org/">x402</a>, from $0.005. No account, no API key, no subscription.</p>
     <ul class="pills" aria-label="Key facts">
       <li>x402 v2</li>
       <li>USDC on Base</li>
@@ -77,6 +77,7 @@
     </ul>
     <div class="cta">
       <a class="btn primary" href="#endpoints">See endpoints</a>
+      <a class="btn" href="#gate">Pre-trade gate ($1.44/day)</a>
       <a class="btn" href="#mcp">Use from Claude / Cursor (MCP)</a>
       <a class="btn" href="https://solpulsedata.duckdns.org/openapi.json">openapi.json</a>
     </div>
@@ -90,32 +91,32 @@
     <p class="sub">Base URL: <code>https://solpulsedata.duckdns.org</code>. Every paid route answers an unpaid request with HTTP 402 and its payment options.</p>
     <div class="tablewrap">
     <table>
-      <thead><tr><th>Route</th><th>Price (USDC)</th><th>What it returns</th><th>Use it when</th></tr></thead>
+      <thead><tr><th>Route</th><th>Price (USDC)</th><th>What it returns</th><th>Gate question</th></tr></thead>
       <tbody>
         <tr>
           <td><code>GET /v1/solana-movers</code></td><td class="price">$0.005</td>
           <td>SOL on-chain momentum (Raydium V4 vault price) plus all 7 tracked assets ranked by how unusual their live 1h move is (z-score vs 72 hourly returns). Snapshot at most 15 s old.</td>
-          <td>Cheapest broad first look: is anything moving?</td>
+          <td><strong>Momentum check:</strong> is anything moving abnormally right now?</td>
         </tr>
         <tr>
           <td><code>GET /v1/delta?symbol=SOL&amp;window=1m</code></td><td class="price">$0.005</td>
           <td>Did one asset move or change dip bucket since 1, 5 or 15 minutes ago (or a Unix <code>since</code>)? Returns <code>changed</code>, <code>price_delta_pct</code>, <code>dip_bucket</code>, <code>trigger_reason</code>.</td>
-          <td>Polling loops: call levels only when <code>changed</code> is true.</td>
+          <td><strong>Polling trigger:</strong> did it move or change dip bucket? Escalate only when <code>changed</code> is true.</td>
         </tr>
         <tr>
           <td><code>GET /v1/levels?symbol=SOL</code></td><td class="price">$0.01</td>
           <td>Spot price, 72-candle (1h) floor and ceiling, RSI-14, SMA-200 and a 0–100 dip score.</td>
-          <td>Before a spot entry or exit on one asset.</td>
+          <td><strong>Mandatory pre-buy check:</strong> is SOL/BTC/ETH near its 72-candle floor, with RSI-14 and SMA-200 confirmation, before executing a swap?</td>
         </tr>
         <tr>
           <td><code>GET /v1/dipscan?min_score=60</code></td><td class="price">$0.02</td>
           <td>All tracked assets currently inside a computed dip zone, ranked by dip score.</td>
-          <td>One call instead of seven levels calls.</td>
+          <td><strong>Dip verification gate:</strong> which assets are really in a dip zone right now? One call instead of seven.</td>
         </tr>
         <tr>
           <td><code>GET /v1/cycle</code></td><td class="price">$0.02</td>
           <td>Bitcoin halving cycle: last and next halving block, days since and to, cycle progress %.</td>
-          <td>Reasoning about where BTC is in its 4-year cycle.</td>
+          <td><strong>Cycle context:</strong> where is BTC in its 4-year halving cycle?</td>
         </tr>
       </tbody>
     </table>
@@ -219,6 +220,30 @@
   </div>
 </section>
 
+<section id="gate">
+  <div class="wrap">
+    <h2>Pre-trade safety gate: $1.44 a day</h2>
+    <p class="sub">Poll the cheap route on a timer and pay for the deeper checks only when something fires.</p>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th>Step</th><th>Route</th><th>When</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td>1. Watch</td><td><code>/v1/delta?symbol=SOL&amp;window=5m</code></td><td>Every 5 minutes (288 calls/day)</td><td class="price">$1.44/day</td></tr>
+        <tr><td>2. Verify</td><td><code>/v1/levels?symbol=SOL</code></td><td>Before every buy or swap, or when <code>changed</code> is true</td><td class="price">$0.01</td></tr>
+        <tr><td>3. Rank dips</td><td><code>/v1/dipscan?min_score=60</code></td><td>When <code>dip_bucket</code> is ELEVATED or EXTREME</td><td class="price">$0.02</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">A full day of 5-minute monitoring plus ten gated trades costs about $1.54. Copy-paste starting points:</p>
+    <ul>
+      <li><a href="https://github.com/solpulsedata/solpulsedata-mcp/blob/main/examples/x402_buyer_loop.py"><code>x402_buyer_loop.py</code></a>: Python buyer loop with the three steps above and a daily budget cap.</li>
+      <li><a href="https://github.com/solpulsedata/solpulsedata-mcp/blob/main/examples/claude_cursor_mcp.json"><code>claude_cursor_mcp.json</code></a>: MCP config for Claude Desktop, Cursor and Windsurf.</li>
+      <li><a href="https://github.com/solpulsedata/solpulsedata-mcp/blob/main/examples/agent_system_prompt.md"><code>agent_system_prompt.md</code></a>: drop-in "Pre-Trade Safety Gate" system prompt that makes an agent verify floor, RSI-14, SMA-200 and dip score before any swap or dip buy.</li>
+    </ul>
+    <p class="note">Computed telemetry, not financial advice. Your agent and your own risk rules decide whether to trade.</p>
+  </div>
+</section>
+
 <section id="how">
   <div class="wrap">
     <h2>How paying works</h2>
@@ -255,7 +280,7 @@
   }
 }</pre>
     </div>
-    <p class="note">Put this in <code>claude_desktop_config.json</code> or <code>.cursor/mcp.json</code>. Without <code>SOLPULSE_EVM_PRIVATE_KEY</code>, the paid tools only show their price and nothing is charged.</p>
+    <p class="note">Put this in <code>claude_desktop_config.json</code>, <code>.cursor/mcp.json</code> or Windsurf's <code>mcp_config.json</code> (<a href="https://github.com/solpulsedata/solpulsedata-mcp/blob/main/examples/claude_cursor_mcp.json">copy the file</a>). Without <code>SOLPULSE_EVM_PRIVATE_KEY</code>, the paid tools only show their price and nothing is charged.</p>
     <div class="callout">
       <strong>Spending limits.</strong> Use a dedicated hot wallet holding only a few dollars of USDC on Base. The key stays on your machine. Each call is capped by <code>SOLPULSE_MAX_USDC_PER_CALL</code> (default 0.05), and total spend per session by <code>SOLPULSE_SESSION_BUDGET_USDC</code> (default 1.00). Payment goes only to the SolPulseData payee <code>0x6FB695D8B0d318686726681d39D8D7303BAC80f4</code>.
     </div>

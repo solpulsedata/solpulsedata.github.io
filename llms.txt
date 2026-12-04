@@ -44,3 +44,21 @@ Data Notes:
 
 ## How to pay
 Request the endpoint, decode the base64 PAYMENT-REQUIRED header of the 402 response, sign one entry of accepts[] with an x402 v2 client (for example @x402/fetch, or the Python x402 package), and retry with a PAYMENT-SIGNATURE header. The 402 JSON body also lists the supported networks, assets and amount_atomic, plus a machine-readable code if a payment is rejected.
+
+## Pre-Trade Safety & Dip Verification Gates
+Use the five paid routes as gates an autonomous agent passes before it executes a swap or dip buy:
+- Mandatory pre-buy check (/v1/levels, $0.01): is SOL/BTC/ETH near its 72-candle floor, with RSI-14 and SMA-200 confirmation, before executing a swap?
+- Dip verification gate (/v1/dipscan, $0.02): which tracked assets are actually inside a dip zone right now, ranked by dip_score?
+- Polling trigger (/v1/delta, $0.005): did this asset move or change dip bucket in the last 1/5/15 minutes? Escalate to /v1/levels or /v1/dipscan only when changed is true.
+- Momentum check (/v1/solana-movers, $0.005): is anything moving abnormally right now (1h z-score >= 2)?
+- Cycle context (/v1/cycle, $0.02): where is Bitcoin in its 4-year halving cycle?
+
+## Polling-loop cost math
+- /v1/delta every 5 minutes on one asset: 288 calls/day x $0.005 = $1.44/day.
+- Add /v1/levels ($0.01) before each buy and /v1/dipscan ($0.02) only when a dip fires.
+- Example: a full day of 5-minute monitoring plus ten gated trades = about $1.54.
+
+## Copy-paste examples
+- MCP config for Claude Desktop, Cursor, Windsurf (npx -y solpulsedata-mcp): https://github.com/solpulsedata/solpulsedata-mcp/blob/main/examples/claude_cursor_mcp.json
+- Python buyer loop (delta every 5 min, levels/dipscan on trigger, daily budget cap): https://github.com/solpulsedata/solpulsedata-mcp/blob/main/examples/x402_buyer_loop.py
+- Pre-Trade Safety Gate system prompt for agents: https://github.com/solpulsedata/solpulsedata-mcp/blob/main/examples/agent_system_prompt.md
