@@ -104,6 +104,11 @@
           <td><strong>Polling trigger:</strong> did it move or change dip bucket? Escalate only when <code>changed</code> is true.</td>
         </tr>
         <tr>
+          <td><code>GET /v1/onchain-fx</code></td><td class="price">$0.005</td>
+          <td>24/7 EUR/USD read directly from vetted on-chain EURC/USDC pools (Orca on Solana, Uniswap v3 on Base) and compared with the ECB reference rate: <code>onchain_vs_ecb_pct</code> (EURC peg deviation), venue spread, ECB staleness. USD/JPY follows once the JPYC contract is confirmed.</td>
+          <td><strong>FX check:</strong> what is EUR/USD right now, even on a weekend, and is EURC at its peg before converting?</td>
+        </tr>
+        <tr>
           <td><code>GET /v1/levels?symbol=SOL</code></td><td class="price">$0.01</td>
           <td>Spot price, 72-candle (1h) floor and ceiling, RSI-14, SMA-200 and a 0–100 dip score.</td>
           <td><strong>Mandatory pre-buy check:</strong> is SOL/BTC/ETH near its 72-candle floor, with RSI-14 and SMA-200 confirmation, before executing a swap?</td>
@@ -264,7 +269,7 @@
 <section id="mcp">
   <div class="wrap">
     <h2>Use it from Claude, Cursor or any MCP client</h2>
-    <p class="sub"><code>solpulsedata-mcp</code> exposes the five routes as agent tools (<code>get_solana_movers</code>, <code>get_asset_delta</code>, <code>get_crypto_levels</code>, <code>scan_crypto_dips</code>, <code>get_btc_halving_cycle</code>) plus a free <code>get_service_info</code>. It handles the 402 payment for you.</p>
+    <p class="sub"><code>solpulsedata-mcp</code> exposes the six routes as agent tools (<code>get_solana_movers</code>, <code>get_asset_delta</code>, <code>get_crypto_levels</code>, <code>scan_crypto_dips</code>, <code>get_btc_halving_cycle</code>, <code>get_onchain_fx</code>) plus a free <code>get_service_info</code>. It handles the 402 payment for you.</p>
     <div class="codebox plain">
       <button class="copy" type="button">Copy</button>
 <pre>{

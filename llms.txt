@@ -21,11 +21,13 @@ Data Notes:
 - GET /v1/cycle - Bitcoin halving cycle progress and timing telemetry. $0.02 USDC (20000 atomic).
 - GET /v1/solana-movers - SOL on-chain momentum plus the 7 tracked assets ranked by 1h move z-score (anomaly when |z| >= 2); snapshot at most 15 s old. $0.005 USDC (5000 atomic).
 - GET /v1/delta?symbol=SOL&window=1m - One asset: changed (true/false), price_delta_pct and dip_bucket since 1m, 5m or 15m ago (or since=<unix ts>), plus next_recommended_route when something changed. $0.005 USDC (5000 atomic).
+- GET /v1/onchain-fx - 24/7 EUR/USD read directly from vetted on-chain EURC/USDC pools (Orca Whirlpool on Solana, Uniswap v3 on Base), compared with the ECB reference rate: onchain_vs_ecb_pct (EURC peg deviation), venue spread and ECB staleness. Keeps updating on weekends and holidays when the ECB rate is frozen. $0.005 USDC (5000 atomic).
 ## When to use (agent triggers)
 - Before a spot buy or sell of SOL, BTC, ETH, XRP, DOGE, LINK or ADA: call /v1/levels to see distance to the 72h floor and ceiling, RSI-14 (below 30 = oversold) and whether price is above SMA-200.
 - To pick which asset to look at first: call /v1/dipscan once instead of /v1/levels seven times; results are ranked by dip_score (0-100, higher = deeper dip).
 - For a fast, cheap check of what is moving right now (polling every minute is fine): call /v1/solana-movers; anomalies lists assets whose live 1h move is >= 2 standard deviations from normal.
 - For a 1-minute polling loop on one asset: call /v1/delta?symbol=SOL&window=1m; only when changed is true, follow next_recommended_route (/v1/levels, $0.01) or /v1/dipscan ($0.02).
+- When you need a EUR/USD rate on a weekend or holiday, or want to know whether EURC is trading at its peg before converting: call /v1/onchain-fx.
 - When reasoning about the 4-year Bitcoin cycle: call /v1/cycle for blocks and days since and until the halving and cycle_progress_pct.
 
 ## Response fields (exact JSON keys)
@@ -38,6 +40,10 @@ Data Notes:
   as_of, refresh_seconds, age_seconds, sol, ranked[] (each: symbol, source, price_usd, change_1h_pct, change_4h_pct, change_24h_pct, return_zscore, realized_vol_24h_pct, direction, anomaly, history_hours), anomalies, errors, methodology, disclaimer
 /v1/delta returns:
   symbol, window, since, as_of, price_usd, reference_source (live_buffer | hourly_candle | none), reference_ts, elapsed_seconds, price_delta_pct, threshold_pct, dip_bucket (LOW | MODERATE | ELEVATED | EXTREME), dip_bucket_prev, changed, trigger_reason (price_move_up | price_move_down | dip_bucket_change | none | no_reference), next_recommended_route, related_routes, methodology, disclaimer
+/v1/onchain-fx returns:
+  pairs["EUR/USD"] (onchain_usd_per_eur, ecb_usd_per_eur, stablecoin, onchain_vs_ecb_pct, venues[] (chain, dex, pool, rate, rpc), venue_count, venue_spread_bps, venue_disagreement, status), ecb_reference_date, ecb_age_hours, ecb_stale, errors, methodology, sources, timestamp, coming_soon, disclaimer
+  Example: {"pairs":{"EUR/USD":{"onchain_usd_per_eur":1.078534,"ecb_usd_per_eur":1.0801,"stablecoin":"EURC","onchain_vs_ecb_pct":-0.145,"venue_count":2,"venue_spread_bps":2.48,"status":"ok"}},"ecb_reference_date":"2026-12-04","ecb_stale":true}
+  USD/JPY (JPYC) is planned and will be added after the issuer contract is confirmed.
 /v1/cycle returns:
   asset, method, last_halving_block, next_halving_block, days_since_last_halving, estimated_days_to_next_halving, cycle_progress_pct, timestamp, disclaimer
   Example: {"asset":"BTC","last_halving_block":840000,"next_halving_block":1050000,"days_since_last_halving":957,"estimated_days_to_next_halving":501,"cycle_progress_pct":65.6}
