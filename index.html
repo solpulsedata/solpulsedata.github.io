@@ -105,8 +105,8 @@
         </tr>
         <tr>
           <td><code>GET /v1/onchain-fx</code></td><td class="price">$0.005</td>
-          <td>24/7 EUR/USD read directly from vetted on-chain EURC/USDC pools (Orca on Solana, Uniswap v3 on Base) and compared with the ECB reference rate: <code>onchain_vs_ecb_pct</code> (EURC peg deviation), venue spread, ECB staleness. USD/JPY follows once the JPYC contract is confirmed.</td>
-          <td><strong>FX check:</strong> what is EUR/USD right now, even on a weekend, and is EURC at its peg before converting?</td>
+          <td>24/7 EUR/USD and USD/JPY read directly from vetted on-chain stablecoin pools (EURC: Orca on Solana, Uniswap v3 on Base; JPYC: Uniswap v4 on Ethereum and Polygon) and compared with the ECB reference rate: <code>onchain_vs_ecb_pct</code> (peg deviation), venue spread, ECB staleness.</td>
+          <td><strong>FX check:</strong> what are EUR/USD and USD/JPY right now, even on a weekend, and are EURC and JPYC at their pegs before converting?</td>
         </tr>
         <tr>
           <td><code>GET /v1/levels?symbol=SOL</code></td><td class="price">$0.01</td>

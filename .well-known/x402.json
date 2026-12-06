@@ -141,7 +141,7 @@
       "method": "GET",
       "path": "/v1/onchain-fx",
       "url": "https://solpulsedata.duckdns.org/v1/onchain-fx",
-      "description": "24/7 EUR/USD from vetted on-chain EURC/USDC pools (Orca on Solana, Uniswap v3 on Base) vs the ECB reference rate: EURC peg deviation, venue spread, weekend coverage. Keeps updating on weekends and holidays when the ECB rate is frozen. Telemetry only, not financial advice.",
+      "description": "24/7 EUR/USD and USD/JPY from vetted on-chain stablecoin pools (EURC: Orca on Solana, Uniswap v3 on Base; JPYC: Uniswap v4 on Ethereum and Polygon) vs the ECB reference rate: peg deviation, venue spread, weekend coverage. Keeps updating on weekends and holidays when the ECB rate is frozen. Telemetry only, not financial advice.",
       "scheme": "exact",
       "amount": "0.005",
       "atomicAmount": "5000",
