@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SolPulseData: pay-per-call crypto telemetry for AI agents (x402)</title>
 <link rel="canonical" href="https://solpulsedata.github.io/">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/brand/favicon-64.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<meta name="theme-color" content="#04070d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolPulseData">
+<meta property="og:title" content="SolPulseData: on-chain &amp; x402 telemetry for AI agents">
+<meta property="og:description" content="Pay-per-call crypto telemetry over x402: movers, delta, levels, dip scan, BTC cycle and 24/7 on-chain FX. From $0.005 USDC on Base or Solana.">
+<meta property="og:url" content="https://solpulsedata.github.io/">
+<meta property="og:image" content="https://solpulsedata.github.io/brand/og-banner.jpg">
+<meta property="og:image:width" content="988">
+<meta property="og:image:height" content="538">
+<meta property="og:image:alt" content="SolPulseData logo: a sun ringed by satellite orbits, on-chain and x402 telemetry">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://solpulsedata.github.io/brand/og-banner.jpg">
 <meta name="description" content="Pre-trade safety and dip verification gates for AI agents over x402: SOL movers, change-detection delta, support/resistance levels, dip scan and BTC halving cycle. From $0.005 USDC per call on Base or Solana. No account, no API key.">
 <style>
   :root {
@@ -23,6 +38,8 @@
   header { padding: 56px 0 32px; border-bottom: 1px solid var(--line); }
   .brand { font-family: var(--mono); font-size: 14px; color: var(--muted); letter-spacing: .04em; }
   .brand b { color: var(--accent); }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-logo { width: 52px; height: 52px; flex: none; border-radius: 10px; border: 1px solid rgba(0,240,255,.45); box-shadow: 0 0 14px rgba(0,240,255,.35); }
   h1 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.15; margin: 12px 0 14px; letter-spacing: -.01em; }
   .lede { font-size: 18px; color: var(--muted); max-width: 720px; margin: 0; }
   .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; padding: 0; list-style: none; }
@@ -65,7 +82,7 @@
 
 <header>
   <div class="wrap">
-    <div class="brand"><b>SolPulseData</b> · x402 telemetry API</div>
+    <div class="brand"><img class="brand-logo" src="/brand/logo-192.jpg" width="52" height="52" alt="SolPulseData logo"><span><b>SolPulseData</b> · x402 telemetry API</span></div>
     <h1>Crypto market telemetry your AI agent pays for per call</h1>
     <p class="lede"><strong>Pre-Trade Safety &amp; Dip Verification Gates</strong> for autonomous agents: check the 72-candle floor, RSI-14, SMA-200 and dip score before executing a swap. Five HTTP endpoints for SOL momentum, change detection, support/resistance levels, dip scans and the Bitcoin halving cycle. You pay per request in USDC over <a href="https://www.x402.org/">x402</a>, from $0.005. No account, no API key, no subscription.</p>
     <ul class="pills" aria-label="Key facts">
