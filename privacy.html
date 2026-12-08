@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy - SolPulseData</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<style>
+  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #111820; background: #f6f8fa; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 16px 56px; }
+  h1 { font-size: 1.7rem; } h2 { font-size: 1.1rem; margin-top: 28px; }
+  hr { border: 0; border-top: 1px solid #d0d7de; margin: 24px 0; }
+  code { font-size: .92em; }
+  a { color: #0969da; }
+  .notice { border: 1px solid #c9a227; background: #fffbea; padding: 12px; border-radius: 8px; }
+  nav.legal { margin-top: 40px; font-size: .92rem; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0b0f14; color: #e6edf3; }
+    hr { border-top-color: #30363d; }
+    a { color: #58a6ff; }
+    .notice { background: #2a2410; border-color: #8a6d1a; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <a href="/" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:700"><img src="/brand/logo-192.jpg" width="40" height="40" alt="SolPulseData logo" style="border-radius:8px">SolPulseData</a>
+  <div class="notice"><p><strong>Computed market telemetry only. Not financial, investment, or trading advice.</strong></p></div>
+  <h1>SolPulseData Privacy Policy</h1>
+  <p><strong>Effective Date:</strong> December 8, 2026<br>
+<strong>Operator:</strong> <strong>SolPulseData</strong> (doing business as SolPulseData) ("Company," "we," "us," or "our")<br>
+<strong>Contact:</strong> <a href="mailto:solpulsedata@proton.me">solpulsedata@proton.me</a></p>
+  <p>This Privacy Policy explains what information the SolPulseData API at <code>solpulsedata.duckdns.org</code> (the "Service") records when you or your software agent use it, why, how long it is kept, and who it is shared with. It is part of our Terms of Service at <a href="https://solpulsedata.github.io/terms.html">https://solpulsedata.github.io/terms.html</a>.</p>
+  <hr>
+  <h2>1. What We Do Not Collect</h2>
+  <p>The Service has no user accounts, sign-up forms, tracking cookies, advertising, or third-party analytics or tracking scripts. The <a href="https://solpulsedata.duckdns.org/buy">https://solpulsedata.duckdns.org/buy</a> page loads PayPal's checkout script, which PayPal operates under its own privacy statement. The page keeps a one-time recovery token in your browser's session storage until you close the tab, so that you can get a replacement key. We never receive or store your private keys, seed phrases, or wallet credentials, and we never hold funds on your behalf.</p>
+  <h2>2. What We Record</h2>
+  <p><strong>2.1 Request logs (all requests).</strong> Like most web servers, the Service's application log records, for each request: the connecting IP address, the date and time, the requested path (including query parameters), and the HTTP response status. These logs are used for operating, securing, and troubleshooting the Service.</p>
+  <p><strong>2.2 Paid-request records (paid requests only).</strong> For each successfully paid request, we record: the date and time, the endpoint path, your IP address, and the payer wallet address taken from your payment authorization. We use these records to measure usage, detect abuse, and keep business, accounting, and tax records.</p>
+  <p><strong>2.3 Payment-traffic statistics (requests to paid endpoints).</strong> To understand how clients interact with our payment gate, we record: the date and time, the endpoint path, the response status and processing time, a coarse network prefix of your IP address (the first three octets of an IPv4 address, or the first 48 bits of an IPv6 address, never your full address), a general software category derived from your user-agent (for example, "python" or "browser"; never the full user-agent string), the type of payment header sent, and the network, asset, scheme, and amount of any payment you attempted. These statistics do not include your wallet address, signatures, or payment payloads.</p>
+  <p><strong>2.4 Prepaid credit purchases (PayPal).</strong> When you buy prepaid credit at <a href="https://solpulsedata.duckdns.org/buy">https://solpulsedata.duckdns.org/buy</a>, PayPal collects and processes your payment details (name, email, card or bank details, and billing address) under its own privacy statement. PayPal sends us information about the transaction. From it we store only:</p>
+  <ul>
+    <li>the PayPal order and capture IDs, the pack and amount paid, PayPal's fee, and the order status, including any refund, reversal, or dispute;</li>
+    <li>a keyed one-way hash of your PayPal payer ID. This lets us link repeat purchases without storing the ID itself.</li>
+  </ul>
+  <p><strong>We do not store your name, email address, card details, or billing address</strong>, even where PayPal's response to us includes them. For your API key and the browser recovery token we store only keyed hashes, never the plaintext. For each call made with a key we record the key's public ID, the time, the endpoint, the price charged, and the response status. We use this to keep your balance, to show that the service was delivered if a dispute is opened, and for accounting and tax. These prepaid records do not include your IP address. Your IP address is still used briefly, in memory only, to rate-limit invalid keys, and it appears in the request logs described in 2.1.</p>
+  <p><strong>2.5 Public blockchain data.</strong> Payments settle on public blockchains (currently Solana and Base). Your wallet address, the amount, and the transaction are permanently visible on those public ledgers to anyone, independently of this Service. We cannot alter or delete on-chain records.</p>
+  <h2>3. How Information Is Shared</h2>
+  <p>We do not sell or rent your information, and we do not share it for advertising. Information is shared only:</p>
+  <ul>
+    <li><strong>With the payment facilitator.</strong> Your signed payment authorization is sent to an independent x402 payment facilitator (currently PayAI) so it can verify and settle your payment. The facilitator handles that data under its own terms and privacy policy.</li>
+    <li><strong>With our infrastructure providers</strong>, such as our server host, which process data on our behalf to run the Service.</li>
+    <li><strong>When required by law</strong>, or to protect the security of the Service, enforce our Terms, or comply with sanctions obligations.</li>
+    <li><strong>With PayPal</strong>, for prepaid purchases: PayPal processes the payment, and we send it refund requests and dispute responses. Dispute responses may include the delivery records described in 2.4.</li>
+    <li><strong>In a business transfer</strong>, such as a merger or sale of assets, subject to this Policy.</li>
+  </ul>
+  <p>Market data the Service returns is fetched by our server from public sources; your requests and identifiers are not forwarded to those data sources.</p>
+  <h2>4. How Long We Keep It</h2>
+  <ul>
+    <li><strong>Request logs (2.1):</strong> kept in a size-limited system log that is automatically overwritten, typically within about one to two weeks.</li>
+    <li><strong>Paid-request records (2.2):</strong> the server copy is rotated weekly and kept for up to twelve (12) weeks; a business copy is kept for as long as needed for accounting, tax, and legal purposes.</li>
+    <li><strong>Payment-traffic statistics (2.3):</strong> kept as long as useful for service analysis, in the coarse form described above.</li>
+    <li><strong>Prepaid records (2.4):</strong> kept while your credit is valid, and then for as long as needed for accounting, tax, chargeback, and dispute purposes. This is typically up to seven (7) years after the purchase.</li>
+    <li><strong>Backups:</strong> the records in 2.2 and 2.3 are included in access-restricted rolling backups that are kept for about two (2) days and then deleted. Permanent configuration snapshots do not contain request logs, paid-request records, or payment-traffic statistics.</li>
+  </ul>
+  <h2>5. Security</h2>
+  <p>Access to logs and records is restricted to the operator. The Service is served over HTTPS, administrative functions require authentication, and backups exclude secret keys and credentials. No system is perfectly secure, and we cannot guarantee absolute security.</p>
+  <h2>6. Your Choices &amp; Requests</h2>
+  <p>You may stop using the Service at any time. You may ask us what information we hold that is linked to your IP address or wallet address, or ask us to delete it, by writing to <a href="mailto:solpulsedata@proton.me">solpulsedata@proton.me</a>. We will respond within a reasonable time, subject to records we must keep for legal, tax, or security reasons, and noting that on-chain transaction records cannot be changed by anyone. Depending on where you live, you may have additional rights under local law; contact us to exercise them.</p>
+  <h2>7. Children</h2>
+  <p>The Service is not directed to anyone under eighteen (18), and we do not knowingly collect information from children.</p>
+  <h2>8. International Users</h2>
+  <p>The Service is operated from the United States. If you access it from elsewhere, your information is processed in the United States.</p>
+  <h2>9. Changes to This Policy</h2>
+  <p>We may update this Policy by posting a revised version at <a href="https://solpulsedata.github.io/privacy.html">https://solpulsedata.github.io/privacy.html</a> with a new Effective Date. Changes apply from the date they are posted.</p>
+  <h2>10. Contact</h2>
+  <p>SolPulseData · <a href="mailto:solpulsedata@proton.me">solpulsedata@proton.me</a></p>
+  <nav class="legal"><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/refund.html">Refunds</a> · <a href="mailto:solpulsedata@proton.me">solpulsedata@proton.me</a></nav>
+</main>
+</body>
+</html>
