@@ -140,6 +140,30 @@
     },
     {
       "method": "GET",
+      "path": "/v1/check",
+      "url": "https://solpulsedata.duckdns.org/v1/check",
+      "description": "Cheapest gate for 1-7 tracked assets (SOL, BTC, ETH, XRP, DOGE, LINK, ADA) in one call: any_changed plus per-asset changed, dip_bucket and trigger_reason over 1, 5 or 15 minutes (booleans and buckets only, same rule as /v1/delta). Example: /v1/check?symbols=SOL,BTC&window=5m. Escalate to /v1/delta or /v1/levels only when any_changed is true. Telemetry only, not financial advice.",
+      "queryParams": ["symbols", "window"],
+      "scheme": "exact",
+      "amount": "0.002",
+      "atomicAmount": "2000",
+      "accepts": [
+        {
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "amount": "2000",
+          "payTo": "EdW5Po6qGC3KxcAyugYHrBC891ctL54UMseWaqaLugV6"
+        },
+        {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "2000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        }
+      ]
+    },
+    {
+      "method": "GET",
       "path": "/v1/onchain-fx",
       "url": "https://solpulsedata.duckdns.org/v1/onchain-fx",
       "description": "24/7 EUR/USD and USD/JPY from vetted on-chain stablecoin pools (EURC: Orca on Solana, Uniswap v3 on Base; JPYC: Uniswap v4 on Ethereum and Polygon) vs the ECB reference rate: peg deviation, venue spread, weekend coverage. Keeps updating on weekends and holidays when the ECB rate is frozen. Telemetry only, not financial advice.",
