@@ -1,8 +1,9 @@
 {
   "x402Version": 2,
+  "version": 1,
   "name": "SolPulseData",
-  "description": "Real-time crypto telemetry and deterministic indicators for SOL, BTC, ETH, XRP, DOGE, LINK, and ADA via x402 v2. Telemetry only; not financial advice.",
-  "trackedAssets": ["SOL", "BTC", "ETH", "XRP", "DOGE", "LINK", "ADA"],
+  "description": "Real-time crypto telemetry and deterministic indicators for SOL, BTC, ETH, and LINK (verified on-chain pool prices) via x402 v2. Telemetry only; not financial advice.",
+  "trackedAssets": ["SOL", "BTC", "ETH", "LINK"],
   "paymentRails": [
     {
       "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
@@ -13,6 +14,16 @@
       "network": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+    },
+    {
+      "network": "eip155:137",
+      "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+    },
+    {
+      "network": "eip155:42161",
+      "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
     }
   ],
   "services": [
@@ -20,7 +31,7 @@
       "method": "GET",
       "path": "/v1/levels",
       "url": "https://solpulsedata.duckdns.org/v1/levels",
-      "description": "Live spot telemetry, 72-candle floor and ceiling, RSI-14, SMA-200, and dip score for SOL, BTC, ETH, XRP, DOGE, LINK, and ADA. Telemetry only, not advice.",
+      "description": "Live spot telemetry, 72-candle floor and ceiling, RSI-14, SMA-200, and dip score for SOL, BTC, ETH, and LINK. Telemetry only, not advice.",
       "scheme": "exact",
       "amount": "0.01",
       "atomicAmount": "10000",
@@ -36,17 +47,29 @@
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "amount": "10000",
           "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:137",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "amount": "10000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:42161",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "amount": "10000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
         }
       ],
       "queryParams": {
-        "symbol": { "type": "string", "enum": ["SOL", "BTC", "ETH", "XRP", "DOGE", "LINK", "ADA"], "default": "SOL", "required": true }
+        "symbol": { "type": "string", "enum": ["SOL", "BTC", "ETH", "LINK"], "default": "SOL", "required": true }
       }
     },
     {
       "method": "GET",
       "path": "/v1/dipscan",
       "url": "https://solpulsedata.duckdns.org/v1/dipscan",
-      "description": "Multi-asset dip scan across SOL, BTC, ETH, XRP, DOGE, LINK, and ADA in one call. Computed telemetry only, not advice.",
+      "description": "Multi-asset dip scan across SOL, BTC, ETH, and LINK in one call. Computed telemetry only, not advice.",
       "scheme": "exact",
       "amount": "0.02",
       "atomicAmount": "20000",
@@ -60,6 +83,18 @@
         {
           "network": "eip155:8453",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "20000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:137",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "amount": "20000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:42161",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
           "amount": "20000",
           "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
         }
@@ -88,6 +123,18 @@
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "amount": "20000",
           "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:137",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "amount": "20000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:42161",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "amount": "20000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
         }
       ]
     },
@@ -95,7 +142,7 @@
       "method": "GET",
       "path": "/v1/solana-movers",
       "url": "https://solpulsedata.duckdns.org/v1/solana-movers",
-      "description": "SOL on-chain momentum (Raydium V4 vault price) and the 7 tracked assets ranked by how unusual their live 1h move is (z-score vs 72 hourly returns). Snapshot at most 15 s old. Telemetry only, not financial advice.",
+      "description": "SOL on-chain momentum (Raydium V4 vault price) and the 4 tracked assets ranked by how unusual their live 1h move is (z-score vs 72 hourly returns). Snapshot at most 15 s old. Telemetry only, not financial advice.",
       "scheme": "exact",
       "amount": "0.005",
       "atomicAmount": "5000",
@@ -111,6 +158,18 @@
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "amount": "5000",
           "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:137",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "amount": "5000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:42161",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "amount": "5000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
         }
       ]
     },
@@ -118,7 +177,7 @@
       "method": "GET",
       "path": "/v1/delta",
       "url": "https://solpulsedata.duckdns.org/v1/delta",
-      "description": "Cheap polling check for one tracked asset (SOL, BTC, ETH, XRP, DOGE, LINK, ADA): changed, price_delta_pct and qualitative dip_bucket since 1, 5 or 15 minutes ago (window) or a Unix timestamp (since); points to /v1/levels or /v1/dipscan when something changed. Example: /v1/delta?symbol=SOL&window=1m. Pass since_last=<observation_id> from your previous response to compare against your own last paid read; a retry of a paid call within 120 s (same payment header, or same Idempotency-Key from the same IP) replays the paid body free with X-Idempotent-Replay: true. Responses carry observation_id, payload_hash and payment_reference. Telemetry only, not financial advice.",
+      "description": "Cheap polling check for one tracked asset (SOL, BTC, ETH, LINK): changed, price_delta_pct and qualitative dip_bucket since 1, 5 or 15 minutes ago (window) or a Unix timestamp (since); points to /v1/levels or /v1/dipscan when something changed. Example: /v1/delta?symbol=SOL&window=1m. Pass since_last=<observation_id> from your previous response to compare against your own last paid read; a retry of a paid call within 120 s (same payment header, or same Idempotency-Key from the same IP) replays the paid body free with X-Idempotent-Replay: true. Responses carry observation_id, payload_hash and payment_reference. Telemetry only, not financial advice.",
       "queryParams": ["symbol", "window", "since", "since_last"],
       "scheme": "exact",
       "amount": "0.005",
@@ -135,6 +194,18 @@
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "amount": "5000",
           "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:137",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "amount": "5000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:42161",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "amount": "5000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
         }
       ]
     },
@@ -142,7 +213,7 @@
       "method": "GET",
       "path": "/v1/check",
       "url": "https://solpulsedata.duckdns.org/v1/check",
-      "description": "Cheapest gate for 1-7 tracked assets (SOL, BTC, ETH, XRP, DOGE, LINK, ADA) in one call: any_changed plus per-asset changed, dip_bucket and trigger_reason over 1, 5 or 15 minutes (booleans and buckets only, same rule as /v1/delta). Example: /v1/check?symbols=SOL,BTC&window=5m. Escalate to /v1/delta or /v1/levels only when any_changed is true. Telemetry only, not financial advice.",
+      "description": "Cheapest gate for 1-4 tracked assets (SOL, BTC, ETH, LINK) in one call: any_changed plus per-asset changed, dip_bucket and trigger_reason over 1, 5 or 15 minutes (booleans and buckets only, same rule as /v1/delta). Example: /v1/check?symbols=SOL,BTC&window=5m. Escalate to /v1/delta or /v1/levels only when any_changed is true. Telemetry only, not financial advice.",
       "queryParams": ["symbols", "window"],
       "scheme": "exact",
       "amount": "0.002",
@@ -157,6 +228,18 @@
         {
           "network": "eip155:8453",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "2000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:137",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "amount": "2000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:42161",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
           "amount": "2000",
           "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
         }
@@ -182,8 +265,379 @@
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "amount": "5000",
           "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:137",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "amount": "5000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:42161",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "amount": "5000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/liquidity",
+      "url": "https://solpulsedata.duckdns.org/v1/liquidity",
+      "description": "Pre-swap check for SOL, BTC, ETH or LINK: expected execution price, cost % (pool fee + price impact), pool depth and best single on-chain pool for a given USD size and side. Example: /v1/liquidity?symbol=ETH&size_usd=5000&side=buy. Uniswap v3 QuoterV2 exact quotes; SOL Raydium V4 estimate. Excludes gas and MEV. Telemetry only, not financial advice.",
+      "queryParams": ["symbol", "size_usd", "side"],
+      "scheme": "exact",
+      "amount": "0.01",
+      "atomicAmount": "10000",
+      "accepts": [
+        {
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "amount": "10000",
+          "payTo": "EdW5Po6qGC3KxcAyugYHrBC891ctL54UMseWaqaLugV6"
+        },
+        {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "10000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:137",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "amount": "10000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:42161",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "amount": "10000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/price",
+      "url": "https://solpulsedata.duckdns.org/v1/price",
+      "description": "Crypto price: current USD spot price of BTC (from cbBTC), ETH, SOL and LINK, one or all four for a flat price, from verified on-chain pools. Example: /v1/price?symbols=SOL,BTC,ETH,LINK. Telemetry only, not advice.",
+      "queryParams": [
+        "symbols"
+      ],
+      "scheme": "exact",
+      "amount": "0.001",
+      "atomicAmount": "1000",
+      "accepts": [
+        {
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "amount": "1000",
+          "payTo": "EdW5Po6qGC3KxcAyugYHrBC891ctL54UMseWaqaLugV6"
+        },
+        {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "1000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:137",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "amount": "1000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:42161",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "amount": "1000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/fx",
+      "url": "https://solpulsedata.duckdns.org/v1/fx",
+      "description": "Exchange rates and currency conversion: daily reference rates between 33 fiat currencies, plus the live 24/7 on-chain EUR/USD and USD/JPY mid. Reference rates, not dealing quotes. Example: /v1/fx?base=USD&quotes=EUR,JPY&amount=100. Telemetry only, not advice.",
+      "queryParams": [
+        "base",
+        "quotes",
+        "amount"
+      ],
+      "scheme": "exact",
+      "amount": "0.002",
+      "atomicAmount": "2000",
+      "accepts": [
+        {
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "amount": "2000",
+          "payTo": "EdW5Po6qGC3KxcAyugYHrBC891ctL54UMseWaqaLugV6"
+        },
+        {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "2000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:137",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "amount": "2000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:42161",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "amount": "2000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/x402-check",
+      "url": "https://solpulsedata.duckdns.org/v1/x402-check",
+      "description": "Check an x402 endpoint before paying it: is the URL reachable and does it return a valid, payable x402 challenge? Verdict, USD price, networks and format problems from one unpaid GET. An unreachable target is a charged answer. Format check only: not a safety or quality rating.",
+      "queryParams": [
+        "url"
+      ],
+      "scheme": "exact",
+      "amount": "0.002",
+      "atomicAmount": "2000",
+      "accepts": [
+        {
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "amount": "2000",
+          "payTo": "EdW5Po6qGC3KxcAyugYHrBC891ctL54UMseWaqaLugV6"
+        },
+        {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "2000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:137",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "amount": "2000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:42161",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "amount": "2000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/trade-brief",
+      "url": "https://solpulsedata.duckdns.org/v1/trade-brief",
+      "description": "Pre-trade brief for SOL, BTC, ETH or LINK: live price, 72-candle floor and ceiling, RSI-14, SMA-200, hourly momentum and swap cost for your size, with plain-language observations. Measured facts, no buy or sell call. Example: /v1/trade-brief?symbol=ETH&size_usd=5000. Telemetry only, not advice.",
+      "queryParams": [
+        "symbol",
+        "size_usd",
+        "side"
+      ],
+      "scheme": "exact",
+      "amount": "0.01",
+      "atomicAmount": "10000",
+      "accepts": [
+        {
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "amount": "10000",
+          "payTo": "EdW5Po6qGC3KxcAyugYHrBC891ctL54UMseWaqaLugV6"
+        },
+        {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "10000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:137",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "amount": "10000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:42161",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "amount": "10000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/macro-pulse",
+      "url": "https://solpulsedata.duckdns.org/v1/macro-pulse",
+      "description": "US Treasury yields and macro snapshot in one call: 3-month, 2-year, 10-year and 30-year yields, yield curve spreads and inversion, real yields, breakeven inflation, 1, 5 and 21 day changes and total US public debt. Official US Treasury data, updated each business day. Telemetry only, not advice.",
+      "queryParams": [],
+      "scheme": "exact",
+      "amount": "0.005",
+      "atomicAmount": "5000",
+      "accepts": [
+        {
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "amount": "5000",
+          "payTo": "EdW5Po6qGC3KxcAyugYHrBC891ctL54UMseWaqaLugV6"
+        },
+        {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "5000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:137",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "amount": "5000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:42161",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "amount": "5000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/url-markdown",
+      "url": "https://solpulsedata.duckdns.org/v1/url-markdown",
+      "description": "Web page to Markdown: fetch one public URL and get its main text as clean Markdown for an LLM, with title, links and a token estimate. Respects robots.txt. No JavaScript, logins or paywalls. You are not charged if the page cannot be read. Page text is untrusted third-party content.",
+      "queryParams": [
+        "url"
+      ],
+      "scheme": "exact",
+      "amount": "0.002",
+      "atomicAmount": "2000",
+      "accepts": [
+        {
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "amount": "2000",
+          "payTo": "EdW5Po6qGC3KxcAyugYHrBC891ctL54UMseWaqaLugV6"
+        },
+        {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "2000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:137",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "amount": "2000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:42161",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "amount": "2000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/token-verdict",
+      "url": "https://solpulsedata.duckdns.org/v1/token-verdict",
+      "description": "Token risk check before you buy: can someone mint more, freeze or seize your tokens, charge transfer fees, pause transfers or replace the contract? Reads on-chain controls on Solana, Base, Ethereum, Polygon and Arbitrum. Does not check holders or simulate a sale. Not a safety guarantee, not advice.",
+      "queryParams": [
+        "address",
+        "chain"
+      ],
+      "scheme": "exact",
+      "amount": "0.005",
+      "atomicAmount": "5000",
+      "accepts": [
+        {
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "amount": "5000",
+          "payTo": "EdW5Po6qGC3KxcAyugYHrBC891ctL54UMseWaqaLugV6"
+        },
+        {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "5000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:137",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "amount": "5000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:42161",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "amount": "5000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/stable-flows",
+      "url": "https://solpulsedata.duckdns.org/v1/stable-flows",
+      "description": "Stablecoin supply and peg: how much USDC and USDT exists on Ethereum, Solana, Base, Arbitrum and Polygon, each chain's share, net minted or burned over 24 hours and 7 days where recorded, and the live USDC/USDT rate. Read from the issuers' own contracts. Telemetry only, not advice.",
+      "queryParams": [],
+      "scheme": "exact",
+      "amount": "0.005",
+      "atomicAmount": "5000",
+      "accepts": [
+        {
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "amount": "5000",
+          "payTo": "EdW5Po6qGC3KxcAyugYHrBC891ctL54UMseWaqaLugV6"
+        },
+        {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "5000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:137",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "amount": "5000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:42161",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "amount": "5000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
         }
       ]
     }
+  ],
+  "resources": [
+    "https://solpulsedata.duckdns.org/v1/levels",
+    "https://solpulsedata.duckdns.org/v1/dipscan",
+    "https://solpulsedata.duckdns.org/v1/cycle",
+    "https://solpulsedata.duckdns.org/v1/solana-movers",
+    "https://solpulsedata.duckdns.org/v1/delta",
+    "https://solpulsedata.duckdns.org/v1/check",
+    "https://solpulsedata.duckdns.org/v1/onchain-fx",
+    "https://solpulsedata.duckdns.org/v1/liquidity",
+    "https://solpulsedata.duckdns.org/v1/price",
+    "https://solpulsedata.duckdns.org/v1/fx",
+    "https://solpulsedata.duckdns.org/v1/x402-check",
+    "https://solpulsedata.duckdns.org/v1/trade-brief",
+    "https://solpulsedata.duckdns.org/v1/macro-pulse",
+    "https://solpulsedata.duckdns.org/v1/url-markdown",
+    "https://solpulsedata.duckdns.org/v1/token-verdict",
+    "https://solpulsedata.duckdns.org/v1/stable-flows"
   ]
 }

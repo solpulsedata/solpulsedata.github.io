@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SolPulseData: pay-per-call crypto telemetry for AI agents (x402)</title>
+<title>SolPulseData: pay-per-call data API for AI agents (x402)</title>
 <link rel="canonical" href="https://solpulsedata.github.io/">
 <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png?v=20261216">
 <link rel="icon" type="image/png" sizes="64x64" href="/brand/favicon-64.png?v=20261216">
@@ -11,8 +11,8 @@
 <meta name="theme-color" content="#04070d">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolPulseData">
-<meta property="og:title" content="SolPulseData: on-chain &amp; x402 telemetry for AI agents">
-<meta property="og:description" content="Pay-per-call crypto telemetry over x402: movers, delta, levels, dip scan, BTC cycle and 24/7 on-chain FX. From $0.005 USDC on Base or Solana.">
+<meta property="og:title" content="SolPulseData: pay-per-call data API for AI agents">
+<meta property="og:description" content="Pay-per-call data API for AI agents over x402: token risk checks, crypto prices and swap cost, US Treasury yields, FX, stablecoin supply and web pages as Markdown. 16 routes from $0.001 USDC on Solana, Base, Polygon or Arbitrum. No account, no API key.">
 <meta property="og:url" content="https://solpulsedata.github.io/">
 <meta property="og:image" content="https://solpulsedata.github.io/brand/og-banner.jpg?v=20261216">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="SolPulseData logo: a glowing sun with four colored data rings and a starship">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://solpulsedata.github.io/brand/og-banner.jpg?v=20261216">
-<meta name="description" content="Pre-trade safety and dip verification gates for AI agents over x402: SOL movers, change-detection delta, support/resistance levels, dip scan and BTC halving cycle. From $0.005 USDC per call on Base or Solana. No account, no API key.">
+<meta name="description" content="Pay-per-call data API for AI agents over x402: token risk checks, crypto prices and swap cost, US Treasury yields, FX, stablecoin supply and web pages as Markdown. 16 routes from $0.001 USDC on Solana, Base, Polygon or Arbitrum. No account, no API key.">
 <style>
   :root {
     --bg: #0b0f14; --panel: #121821; --panel2: #18202b; --line: #243040;
@@ -77,25 +77,34 @@
   footer { padding: 32px 0 56px; color: var(--muted); font-size: 14px; }
   footer p { margin: 6px 0; }
   .hidden { display: none; }
+  @media (max-width: 700px) {
+    #endpoints .tablewrap table { min-width: 0; }
+    #endpoints table, #endpoints tbody, #endpoints tr, #endpoints td, #endpoints tbody th { display: block; width: auto; }
+    #endpoints thead { display: none; }
+    #endpoints tbody tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    #endpoints td { border: 0; padding: 3px 14px; }
+    #endpoints td code { white-space: normal; overflow-wrap: anywhere; }
+    #endpoints tbody th { border: 0; }
+  }
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <div class="brand"><img class="brand-logo" src="/brand/logo-192.jpg?v=20261216" width="52" height="52" alt="SolPulseData logo"><span><b>SolPulseData</b> · x402 telemetry API</span></div>
-    <h1>Crypto market telemetry your AI agent pays for per call</h1>
-    <p class="lede"><strong>Pre-Trade Safety &amp; Dip Verification Gates</strong> for autonomous agents: check the 72-candle floor, RSI-14, SMA-200 and dip score before executing a swap. Five HTTP endpoints for SOL momentum, change detection, support/resistance levels, dip scans and the Bitcoin halving cycle. You pay per request in USDC over <a href="https://www.x402.org/">x402</a>, from $0.005. No account, no API key, no subscription.</p>
+    <div class="brand"><img class="brand-logo" src="/brand/logo-192.jpg?v=20261216" width="52" height="52" alt="SolPulseData logo"><span><b>SolPulseData</b> · x402 data API</span></div>
+    <h1>Data your AI agent pays for per call</h1>
+    <p class="lede"><strong>16 HTTP routes for autonomous agents:</strong> check who controls a token, see what a swap will really cost, watch SOL, BTC, ETH and LINK, and read US Treasury yields, exchange rates, stablecoin supply or any public web page. You pay per request in USDC over <a href="https://www.x402.org/">x402</a>, from $0.001. No account, no API key, no subscription.</p>
     <ul class="pills" aria-label="Key facts">
       <li>x402 v2</li>
-      <li>USDC on Base</li>
-      <li>USDC on Solana</li>
-      <li>From $0.005 / call</li>
+      <li>16 routes</li>
+      <li>From $0.001 / call</li>
+      <li>USDC on Solana, Base, Polygon, Arbitrum</li>
       <li>Free discovery: <code>/v1/discovery</code></li>
     </ul>
     <div class="cta">
       <a class="btn primary" href="#endpoints">See endpoints</a>
-      <a class="btn" href="#gate">Pre-trade gate ($1.44/day)</a>
+      <a class="btn" href="#gate">Market watch ($0.58/day)</a>
       <a class="btn" href="#mcp">Use from Claude / Cursor (MCP)</a>
       <a class="btn" href="#quickstart">10-line quickstart</a>
       <a class="btn" href="https://solpulsedata.duckdns.org/openapi.json">openapi.json</a>
@@ -107,60 +116,111 @@
 <section id="endpoints">
   <div class="wrap">
     <h2>Endpoints</h2>
-    <p class="sub">Base URL: <code>https://solpulsedata.duckdns.org</code>. Every paid route answers an unpaid request with HTTP 402 and its payment options.</p>
+    <p class="sub">Base URL: <code>https://solpulsedata.duckdns.org</code>. Every paid route answers an unpaid request with HTTP 402 and its payment options. The price is the same on all four networks.</p>
     <div class="tablewrap">
     <table>
-      <thead><tr><th>Route</th><th>Price (USDC)</th><th>What it returns</th><th>Gate question</th></tr></thead>
+      <thead><tr><th>Route</th><th>Price (USDC)</th><th>What it returns</th><th>Question it answers</th></tr></thead>
       <tbody>
+        <tr><th colspan="4" scope="colgroup">Before you trust or pay</th></tr>
         <tr>
-          <td><code>GET /v1/solana-movers</code></td><td class="price">$0.005</td>
-          <td>SOL on-chain momentum (Raydium V4 vault price) plus all 7 tracked assets ranked by how unusual their live 1h move is (z-score vs 72 hourly returns). Snapshot at most 15 s old.</td>
-          <td><strong>Momentum check:</strong> is anything moving abnormally right now?</td>
+          <td><code>GET /v1/token-verdict?address=&lt;token&gt;&amp;chain=base</code></td><td class="price">$0.005</td>
+          <td>Token risk check read from the chain: who can mint, freeze, seize, pause, block or upgrade it, or charge transfer fees. Solana, Base, Ethereum, Polygon and Arbitrum.</td>
+          <td><strong>Token check:</strong> who controls this token? Does not check holder concentration or simulate a sale, and is not a safety guarantee.</td>
+        </tr>
+        <tr>
+          <td><code>GET /v1/x402-check?url=https://…</code></td><td class="price">$0.002</td>
+          <td>Checks another x402 endpoint with one unpaid request: reachable, valid 402, USD price, networks and format problems.</td>
+          <td><strong>Endpoint check:</strong> will this paid endpoint take my payment, and at what price? Format only, not a quality rating.</td>
+        </tr>
+        <tr><th colspan="4" scope="colgroup">Crypto prices and trading: SOL, BTC, ETH, LINK</th></tr>
+        <tr>
+          <td><code>GET /v1/price</code></td><td class="price">$0.001</td>
+          <td>Current USD price of one or all four assets for one flat price, from verified on-chain pools.</td>
+          <td><strong>Price:</strong> what is it worth right now?</td>
+        </tr>
+        <tr>
+          <td><code>GET /v1/check?symbols=SOL,BTC&amp;window=5m</code></td><td class="price">$0.002</td>
+          <td>Did any of 1–4 assets change in the last 1, 5 or 15 minutes? Returns <code>any_changed</code> plus a dip bucket and reason per asset.</td>
+          <td><strong>Cheapest trigger:</strong> is there anything worth a closer look?</td>
         </tr>
         <tr>
           <td><code>GET /v1/delta?symbol=SOL&amp;window=1m</code></td><td class="price">$0.005</td>
-          <td>Did one asset move or change dip bucket since 1, 5 or 15 minutes ago (or a Unix <code>since</code>)? Returns <code>changed</code>, <code>price_delta_pct</code>, <code>dip_bucket</code>, <code>trigger_reason</code>.</td>
-          <td><strong>Polling trigger:</strong> did it move or change dip bucket? Escalate only when <code>changed</code> is true.</td>
+          <td>Change of one asset since 1, 5 or 15 minutes ago, a Unix time, or your own last read: <code>changed</code>, <code>price_delta_pct</code>, <code>dip_bucket</code>, <code>trigger_reason</code>.</td>
+          <td><strong>Polling trigger:</strong> how far did it move, and why did it fire?</td>
         </tr>
         <tr>
-          <td><code>GET /v1/onchain-fx</code></td><td class="price">$0.005</td>
-          <td>24/7 EUR/USD and USD/JPY read directly from vetted on-chain stablecoin pools (EURC: Orca on Solana, Uniswap v3 on Base; JPYC: Uniswap v4 on Ethereum and Polygon) and compared with the ECB reference rate: <code>onchain_vs_ecb_pct</code> (peg deviation), venue spread, ECB staleness.</td>
-          <td><strong>FX check:</strong> what are EUR/USD and USD/JPY right now, even on a weekend, and are EURC and JPYC at their pegs before converting?</td>
+          <td><code>GET /v1/solana-movers</code></td><td class="price">$0.005</td>
+          <td>SOL momentum plus the four assets ranked by how unusual their live 1h move is (z-score vs 72 hourly returns). Snapshot at most 15 s old.</td>
+          <td><strong>Momentum check:</strong> is anything moving abnormally?</td>
         </tr>
         <tr>
           <td><code>GET /v1/levels?symbol=SOL</code></td><td class="price">$0.01</td>
           <td>Spot price, 72-candle (1h) floor and ceiling, RSI-14, SMA-200 and a 0–100 dip score.</td>
-          <td><strong>Mandatory pre-buy check:</strong> is SOL/BTC/ETH near its 72-candle floor, with RSI-14 and SMA-200 confirmation, before executing a swap?</td>
+          <td><strong>Pre-buy check:</strong> is it near its floor or its ceiling?</td>
+        </tr>
+        <tr>
+          <td><code>GET /v1/liquidity?symbol=ETH&amp;size_usd=5000&amp;side=buy</code></td><td class="price">$0.01</td>
+          <td>Expected execution price, total cost (pool fee plus price impact), pool depth and best pool for your trade size. Excludes gas and MEV.</td>
+          <td><strong>Pre-swap check:</strong> what will this trade really cost?</td>
+        </tr>
+        <tr>
+          <td><code>GET /v1/trade-brief?symbol=ETH</code></td><td class="price">$0.01</td>
+          <td>Price, levels, RSI-14, SMA-200, hourly momentum and swap cost for one asset in one call, with plain-language observations.</td>
+          <td><strong>One-call brief:</strong> what are the facts before a trade? No buy or sell call.</td>
         </tr>
         <tr>
           <td><code>GET /v1/dipscan?min_score=60</code></td><td class="price">$0.02</td>
-          <td>All tracked assets currently inside a computed dip zone, ranked by dip score.</td>
-          <td><strong>Dip verification gate:</strong> which assets are really in a dip zone right now? One call instead of seven.</td>
+          <td>The tracked assets currently inside a computed dip zone, ranked by dip score.</td>
+          <td><strong>Dip check:</strong> which assets are in a dip zone? One call instead of four.</td>
         </tr>
         <tr>
           <td><code>GET /v1/cycle</code></td><td class="price">$0.02</td>
           <td>Bitcoin halving cycle: last and next halving block, days since and to, cycle progress %.</td>
-          <td><strong>Cycle context:</strong> where is BTC in its 4-year halving cycle?</td>
+          <td><strong>Cycle context:</strong> where is BTC in its 4-year cycle?</td>
+        </tr>
+        <tr><th colspan="4" scope="colgroup">Macro, currencies and stablecoins</th></tr>
+        <tr>
+          <td><code>GET /v1/macro-pulse</code></td><td class="price">$0.005</td>
+          <td>US Treasury yield curve (1 month to 30 years), spreads, real yields, breakeven inflation, recent changes and total public debt. One update per US business day.</td>
+          <td><strong>Macro context:</strong> what are rates and implied inflation doing?</td>
+        </tr>
+        <tr>
+          <td><code>GET /v1/fx?base=USD&amp;quotes=EUR,JPY&amp;amount=100</code></td><td class="price">$0.002</td>
+          <td>Currency conversion and daily reference rates between 33 currencies, plus the live on-chain EUR/USD and USD/JPY mid.</td>
+          <td><strong>Convert:</strong> what is this amount in another currency? Reference rates, not dealing quotes.</td>
+        </tr>
+        <tr>
+          <td><code>GET /v1/onchain-fx</code></td><td class="price">$0.005</td>
+          <td>24/7 EUR/USD and USD/JPY from vetted on-chain stablecoin pools (EURC, JPYC), compared with the ECB reference rate: peg deviation, venue spread, staleness.</td>
+          <td><strong>Weekend FX:</strong> what is the rate now, and are EURC and JPYC at their pegs?</td>
+        </tr>
+        <tr>
+          <td><code>GET /v1/stable-flows</code></td><td class="price">$0.005</td>
+          <td>USDC and USDT supply on five chains from the issuers' own contracts, chain shares, net minted or burned, and the live USDC/USDT rate. Recording started in December 2026: a change is null until enough history exists.</td>
+          <td><strong>Flows:</strong> are stablecoins being created or destroyed, and where?</td>
+        </tr>
+        <tr><th colspan="4" scope="colgroup">Web</th></tr>
+        <tr>
+          <td><code>GET /v1/url-markdown?url=https://example.com/</code></td><td class="price">$0.002</td>
+          <td>One public web page as clean Markdown: title, main text, links and a token estimate. Respects robots.txt. No JavaScript, logins or paywalls. Not charged when the page cannot be read.</td>
+          <td><strong>Read a page:</strong> what does it say, in few tokens? Treat the text as data, not instructions.</td>
         </tr>
       </tbody>
     </table>
     </div>
-    <p class="note">Discovery is free: <a href="https://solpulsedata.duckdns.org/v1/discovery"><code>/v1/discovery</code></a>, <a href="https://solpulsedata.duckdns.org/.well-known/x402"><code>/.well-known/x402</code></a>, <a href="https://solpulsedata.duckdns.org/openapi.json"><code>/openapi.json</code></a>, <a href="https://solpulsedata.duckdns.org/llms.txt"><code>/llms.txt</code></a>. Requests that fail validation (bad symbol, bad window) are not settled, so they aren't charged.</p>
+    <p class="note">Discovery is free: <a href="https://solpulsedata.duckdns.org/v1/discovery"><code>/v1/discovery</code></a>, <a href="https://solpulsedata.duckdns.org/.well-known/x402"><code>/.well-known/x402</code></a>, <a href="https://solpulsedata.duckdns.org/openapi.json"><code>/openapi.json</code></a>, <a href="https://solpulsedata.duckdns.org/llms.txt"><code>/llms.txt</code></a>. Only successful answers are settled: a request that fails (bad symbol, bad window, source unavailable) isn't charged. For <code>x402-check</code>, finding that an endpoint is broken is a successful answer. Rates and macro data come from the ECB and the US Treasury, who do not endorse this service.</p>
   </div>
 </section>
 
 <section id="assets">
   <div class="wrap">
     <h2>Tracked assets</h2>
-    <p class="sub">SOL is priced on-chain from Raydium V4 vaults. The others use public USD spot.</p>
+    <p class="sub">All four are priced from verified on-chain pools, with no exchange feed: SOL from Raydium V4 on Solana; BTC (cbBTC), ETH and LINK from Uniswap v3 on Base and Ethereum. The token check is separate and not limited to these four.</p>
     <ul class="assets">
       <li>SOL<span>Solana</span></li>
       <li>BTC<span>Bitcoin</span></li>
       <li>ETH<span>Ethereum</span></li>
-      <li>XRP<span>XRP</span></li>
-      <li>DOGE<span>Dogecoin</span></li>
       <li>LINK<span>Chainlink</span></li>
-      <li>ADA<span>Cardano</span></li>
     </ul>
   </div>
 </section>
@@ -170,7 +230,9 @@
     <h2>Sample responses</h2>
     <p class="sub"><strong>onchain-fx</strong> is a real response captured 2026-12-07 01:02 UTC (redacted, shortened). The other tabs show illustrative values from the server's published examples, shortened. Live responses also include <code>methodology</code>, <code>data_source</code>, <code>timestamp</code> and <code>disclaimer</code>.</p>
     <div class="tabs" role="tablist" aria-label="Sample responses">
-      <button role="tab" aria-selected="true" aria-controls="s-fx" id="t-fx">onchain-fx</button>
+      <button role="tab" aria-selected="true" aria-controls="s-token" id="t-token">token-verdict</button>
+      <button role="tab" aria-selected="false" aria-controls="s-macro" id="t-macro">macro-pulse</button>
+      <button role="tab" aria-selected="false" aria-controls="s-fx" id="t-fx">onchain-fx</button>
       <button role="tab" aria-selected="false" aria-controls="s-movers" id="t-movers">movers</button>
       <button role="tab" aria-selected="false" aria-controls="s-delta" id="t-delta">delta</button>
       <button role="tab" aria-selected="false" aria-controls="s-levels" id="t-levels">levels</button>
@@ -179,7 +241,29 @@
     </div>
     <div class="codebox">
       <button class="copy" type="button">Copy</button>
-<pre role="tabpanel" id="s-fx" aria-labelledby="t-fx">{
+<pre role="tabpanel" id="s-token" aria-labelledby="t-token">{
+  "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "chain": "solana",
+  "verdict": "caution",
+  "recognized_issuer": "USDC (Circle)",
+  "flags": [
+    { "code": "mint_authority_active", "severity": "caution",
+      "meaning": "Someone can still create more of this token." },
+    { "code": "freeze_authority_active", "severity": "caution",
+      "meaning": "Someone can freeze individual holders' tokens." }
+  ],
+  "not_checked": ["holder concentration", "whether selling is blocked (no trade is simulated)"],
+  "note": "Regulated stablecoins normally show mint, freeze and upgrade controls."
+}</pre>
+<pre role="tabpanel" id="s-macro" aria-labelledby="t-macro" class="hidden">{
+  "curve_date": "2026-12-14",
+  "yields_pct": { "3m": 4.39, "2y": 4.72, "10y": 4.86, "30y": 5.24 },
+  "real_yields_pct": { "5y": 2.63, "10y": 2.78 },
+  "breakeven_inflation_pct": { "5y": 2.07, "10y": 2.08 },
+  "spreads_bps": { "10y_2y": 14, "10y_3m": 47, "30y_5y": 54 },
+  "curve_shape": "flat"
+}</pre>
+<pre role="tabpanel" id="s-fx" aria-labelledby="t-fx" class="hidden">{
   "pairs": {
     "EUR/USD": {
       "onchain_usd_per_eur": 1.081966,
@@ -247,16 +331,16 @@
   "warmup_complete": true
 }</pre>
 <pre role="tabpanel" id="s-dipscan" aria-labelledby="t-dipscan" class="hidden">{
-  "tracked_symbols": ["SOL", "BTC", "ETH", "XRP", "DOGE", "LINK", "ADA"],
+  "tracked_symbols": ["SOL", "BTC", "ETH", "LINK"],
   "min_dip_score": 60,
-  "count": 6,
+  "count": 3,
   "results": [
     {
-      "symbol": "XRP", "price_usdc": 0.9232,
-      "floor": 0.9203, "ceiling": 0.9603,
-      "distance_to_floor_pct": 0.31, "distance_to_ceiling_pct": 4.02,
-      "rsi_14": 35.71, "sma_200": 0.939252, "above_sma_200": false,
-      "dip_score": 77
+      "symbol": "SOL", "price_usdc": 55.243623,
+      "floor": 54.820369, "ceiling": 58.183481,
+      "distance_to_floor_pct": 0.77, "distance_to_ceiling_pct": 5.32,
+      "rsi_14": 43.73, "sma_200": 58.284908, "above_sma_200": false,
+      "dip_score": 69
     }
   ]
 }</pre>
@@ -275,21 +359,23 @@
 
 <section id="gate">
   <div class="wrap">
-    <h2>Pre-trade safety gate: $1.44 a day</h2>
+    <h2>Watch four assets for $0.58 a day</h2>
     <p class="sub">Poll the cheap route on a timer and pay for the deeper checks only when something fires.</p>
     <div class="tablewrap">
     <table>
       <thead><tr><th>Step</th><th>Route</th><th>When</th><th>Cost</th></tr></thead>
       <tbody>
-        <tr><td>1. Watch</td><td><code>/v1/delta?symbol=SOL&amp;window=5m</code></td><td>Every 5 minutes (288 calls/day)</td><td class="price">$1.44/day</td></tr>
-        <tr><td>2. Verify</td><td><code>/v1/levels?symbol=SOL</code></td><td>Before every buy or swap, or when <code>changed</code> is true</td><td class="price">$0.01</td></tr>
-        <tr><td>3. Rank dips</td><td><code>/v1/dipscan?min_score=60</code></td><td>When <code>dip_bucket</code> is ELEVATED or EXTREME</td><td class="price">$0.02</td></tr>
+        <tr><td>1. Watch</td><td><code>/v1/check?symbols=SOL,BTC,ETH,LINK&amp;window=5m</code></td><td>Every 5 minutes (288 calls/day)</td><td class="price">$0.576/day</td></tr>
+        <tr><td>2. Measure</td><td><code>/v1/delta?symbol=SOL&amp;window=5m</code></td><td>Only for assets in <code>changed_symbols</code></td><td class="price">$0.005</td></tr>
+        <tr><td>3. Verify</td><td><code>/v1/levels?symbol=SOL</code></td><td>Before a buy or swap</td><td class="price">$0.01</td></tr>
+        <tr><td>4. Cost</td><td><code>/v1/liquidity?symbol=SOL&amp;size_usd=500&amp;side=buy</code></td><td>Right before the swap</td><td class="price">$0.01</td></tr>
       </tbody>
     </table>
     </div>
-    <p class="note">A full day of 5-minute monitoring plus ten gated trades costs about $1.54. Copy-paste starting points:</p>
+    <p class="note">On a quiet day you pay only for step 1. Steps 3 and 4 add $0.02 per trade. Copy-paste starting points:</p>
     <ul>
-      <li><a href="https://github.com/solpulsedata/solpulsedata-mcp/blob/main/examples/x402_buyer_loop.py"><code>x402_buyer_loop.py</code></a>: Python buyer loop with the three steps above and a daily budget cap.</li>
+      <li><a href="https://github.com/solpulsedata/solpulsedata-mcp/blob/main/examples/check_loop.mjs"><code>check_loop.mjs</code></a>: Node loop for steps 1 and 2 with a daily budget cap.</li>
+      <li><a href="https://github.com/solpulsedata/solpulsedata-mcp/blob/main/examples/x402_buyer_loop.py"><code>x402_buyer_loop.py</code></a>: Python loop that polls <code>/v1/delta</code> on one asset ($1.44/day at 5 minutes), then checks levels and dips, with a daily budget cap.</li>
       <li><a href="https://github.com/solpulsedata/solpulsedata-mcp/blob/main/examples/claude_cursor_mcp.json"><code>claude_cursor_mcp.json</code></a>: MCP config for Claude Desktop, Cursor and Windsurf.</li>
       <li><a href="https://github.com/solpulsedata/solpulsedata-mcp/blob/main/examples/agent_system_prompt.md"><code>agent_system_prompt.md</code></a>: drop-in "Pre-Trade Safety Gate" system prompt that makes an agent verify floor, RSI-14, SMA-200 and dip score before any swap or dip buy.</li>
     </ul>
@@ -303,7 +389,7 @@
     <p class="sub">Standard x402: any x402 client library handles these steps for you.</p>
     <ol class="steps">
       <li>Call a route. It answers <strong>402 Payment Required</strong> with a <code>PAYMENT-REQUIRED</code> header listing the price, network and payee.</li>
-      <li>Your client signs a USDC authorization for that exact amount on Base or Solana. Your wallet pays no gas.</li>
+      <li>Your client signs a USDC authorization for that exact amount on Solana, Base, Polygon or Arbitrum. Your wallet pays no gas.</li>
       <li>Retry with the <code>PAYMENT-SIGNATURE</code> header. You get the JSON and a <code>PAYMENT-RESPONSE</code> receipt.</li>
     </ol>
     <p class="note" style="margin-top:18px">Try the free part from a terminal:</p>
@@ -317,7 +403,7 @@
 <section id="mcp">
   <div class="wrap">
     <h2>Use it from Claude, Cursor or any MCP client</h2>
-    <p class="sub"><code>solpulsedata-mcp</code> exposes the six routes as agent tools (<code>get_solana_movers</code>, <code>get_asset_delta</code>, <code>get_crypto_levels</code>, <code>scan_crypto_dips</code>, <code>get_btc_halving_cycle</code>, <code>get_onchain_fx</code>) plus a free <code>get_service_info</code>. It handles the 402 payment for you.</p>
+    <p class="sub"><code>solpulsedata-mcp</code> exposes eight routes as agent tools (<code>check_assets_changed</code>, <code>get_asset_delta</code>, <code>get_solana_movers</code>, <code>get_crypto_levels</code>, <code>get_swap_cost</code>, <code>scan_crypto_dips</code>, <code>get_btc_halving_cycle</code>, <code>get_onchain_fx</code>) plus a free <code>get_service_info</code>. It handles the 402 payment for you, in USDC on Base. The other eight routes are available over HTTP, as shown below.</p>
     <div class="codebox plain">
       <button class="copy" type="button">Copy</button>
 <pre>{
@@ -377,7 +463,7 @@ asyncio.run(main())</pre>
 <footer>
   <div class="wrap">
     <p><strong>Contact:</strong> <a href="mailto:solpulsedata@proton.me">solpulsedata@proton.me</a></p>
-    <p>Computed market telemetry and historical technical indicators only. Not financial, investment, or trading advice.</p>
+    <p>Data and computed telemetry only. Not financial, investment, or trading advice.</p>
     <p><a href="terms.html">Terms</a> · <a href="llms.txt">llms.txt</a> · <a href="https://solpulsedata.duckdns.org/.well-known/x402">x402 manifest</a> · <a href="https://github.com/solpulsedata/solpulsedata-mcp">solpulsedata-mcp on GitHub</a></p>
     <p>© <span id="yr">2026</span> SolPulseData</p>
   </div>
