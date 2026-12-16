@@ -656,6 +656,166 @@
           "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
         }
       ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/dns-inspect",
+      "url": "https://solpulsedata.duckdns.org/v1/dns-inspect",
+      "description": "DNS lookup and TLS certificate check for one domain: A, AAAA, MX, NS, TXT and CAA records, SPF and DMARC policy, certificate issuer, names, expiry and whether it is valid. You are not charged if the lookup fails. Record text is untrusted third-party content.",
+      "queryParams": [
+        "domain"
+      ],
+      "scheme": "exact",
+      "amount": "0.002",
+      "atomicAmount": "2000",
+      "accepts": [
+        {
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "amount": "2000",
+          "payTo": "EdW5Po6qGC3KxcAyugYHrBC891ctL54UMseWaqaLugV6"
+        },
+        {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "2000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:137",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "amount": "2000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:42161",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "amount": "2000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/token-decode",
+      "url": "https://solpulsedata.duckdns.org/v1/token-decode",
+      "description": "Transaction decoder: what EVM calldata or a Solana transaction asks for before you sign it. Reads approvals, transfers, permits, swaps and batches, and flags unlimited approvals, owner changes and delegatecalls. Local, nothing is simulated or sent. Not charged if it cannot be decoded. Not advice.",
+      "queryParams": [
+        "data",
+        "chain",
+        "decimals"
+      ],
+      "scheme": "exact",
+      "amount": "0.002",
+      "atomicAmount": "2000",
+      "accepts": [
+        {
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "amount": "2000",
+          "payTo": "EdW5Po6qGC3KxcAyugYHrBC891ctL54UMseWaqaLugV6"
+        },
+        {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "2000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:137",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "amount": "2000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:42161",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "amount": "2000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/convert",
+      "url": "https://solpulsedata.duckdns.org/v1/convert",
+      "description": "Exact converter: token decimals (wei, gwei, lamports, raw to whole tokens), Unix timestamps and time zones with daylight saving, 80+ physical and data units, and JSON, YAML and CSV. Deterministic decimal arithmetic, no rounding of token amounts. Not charged if the input is invalid. Units only: no prices, no advice.",
+      "queryParams": [
+        "type",
+        "value",
+        "from",
+        "to",
+        "decimals"
+      ],
+      "scheme": "exact",
+      "amount": "0.001",
+      "atomicAmount": "1000",
+      "accepts": [
+        {
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "amount": "1000",
+          "payTo": "EdW5Po6qGC3KxcAyugYHrBC891ctL54UMseWaqaLugV6"
+        },
+        {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "1000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:137",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "amount": "1000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:42161",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "amount": "1000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/feed-digest",
+      "url": "https://solpulsedata.duckdns.org/v1/feed-digest",
+      "description": "RSS and Atom feed to clean JSON: title, link, UTC date, author, categories and a short plain-text summary per item, with an optional since filter. Respects robots.txt. You are not charged if the feed cannot be read. Item text is untrusted third-party content.",
+      "queryParams": [
+        "url",
+        "limit",
+        "since"
+      ],
+      "scheme": "exact",
+      "amount": "0.002",
+      "atomicAmount": "2000",
+      "accepts": [
+        {
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "amount": "2000",
+          "payTo": "EdW5Po6qGC3KxcAyugYHrBC891ctL54UMseWaqaLugV6"
+        },
+        {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "2000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:137",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "amount": "2000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:42161",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "amount": "2000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        }
+      ]
     }
   ],
   "resources": [
@@ -675,6 +835,10 @@
     "https://solpulsedata.duckdns.org/v1/url-markdown",
     "https://solpulsedata.duckdns.org/v1/token-verdict",
     "https://solpulsedata.duckdns.org/v1/stable-flows",
-    "https://solpulsedata.duckdns.org/v1/gas"
+    "https://solpulsedata.duckdns.org/v1/gas",
+    "https://solpulsedata.duckdns.org/v1/dns-inspect",
+    "https://solpulsedata.duckdns.org/v1/token-decode",
+    "https://solpulsedata.duckdns.org/v1/convert",
+    "https://solpulsedata.duckdns.org/v1/feed-digest"
   ]
 }
