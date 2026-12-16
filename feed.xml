@@ -5,8 +5,26 @@
   <id>https://solpulsedata.github.io/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://solpulsedata.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://solpulsedata.github.io/"/>
-  <updated>2026-12-16T08:48:19Z</updated>
+  <updated>2026-12-16T21:56:23Z</updated>
   <author><name>SolPulseData</name></author>
+  <entry>
+    <title>Price changes on 15 routes</title>
+    <id>https://solpulsedata.github.io/feed.xml#2026-12-16-prices</id>
+    <link rel="alternate" type="text/html" href="https://solpulsedata.github.io/#endpoints"/>
+    <published>2026-12-16T21:56:23Z</published>
+    <updated>2026-12-16T21:56:23Z</updated>
+    <category term="price-change"/>
+    <summary>14 routes cost less, among them levels, liquidity, delta and token-verdict at $0.002 and dipscan at $0.003. solana-movers went up from $0.005 to $0.01.</summary>
+  </entry>
+  <entry>
+    <title>New routes: preflight, calldata-pack, sol-pda, dex-spread</title>
+    <id>https://solpulsedata.github.io/feed.xml#2026-12-16-batch5</id>
+    <link rel="alternate" type="text/html" href="https://solpulsedata.github.io/#endpoints"/>
+    <published>2026-12-16T21:56:23Z</published>
+    <updated>2026-12-16T21:56:23Z</updated>
+    <category term="new-route"/>
+    <summary>Check who a transaction really pays before signing, build exact EVM calldata, derive Solana addresses, and compare prices across DEX pools. $0.002 to $0.01 per call.</summary>
+  </entry>
   <entry>
     <title>New routes: token-decode, convert, dns-inspect, feed-digest</title>
     <id>https://solpulsedata.github.io/feed.xml#2026-12-16-batch4</id>
