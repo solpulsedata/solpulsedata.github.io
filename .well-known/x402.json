@@ -620,6 +620,42 @@
           "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
         }
       ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/gas",
+      "url": "https://solpulsedata.duckdns.org/v1/gas",
+      "description": "Gas fees and cheapest chain: what a transfer, a USDC transfer and a swap cost in USD right now on Ethereum, Base, Arbitrum, Polygon and Solana, ranked, with slow, standard and fast tips and a suggested max fee. L1 data fees included. Computed from recent blocks. Estimates for typical transactions, not advice.",
+      "queryParams": [],
+      "scheme": "exact",
+      "amount": "0.001",
+      "atomicAmount": "1000",
+      "accepts": [
+        {
+          "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "amount": "1000",
+          "payTo": "EdW5Po6qGC3KxcAyugYHrBC891ctL54UMseWaqaLugV6"
+        },
+        {
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "1000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:137",
+          "asset": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "amount": "1000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        },
+        {
+          "network": "eip155:42161",
+          "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "amount": "1000",
+          "payTo": "0x6FB695D8B0d318686726681d39D8D7303BAC80f4"
+        }
+      ]
     }
   ],
   "resources": [
@@ -638,6 +674,7 @@
     "https://solpulsedata.duckdns.org/v1/macro-pulse",
     "https://solpulsedata.duckdns.org/v1/url-markdown",
     "https://solpulsedata.duckdns.org/v1/token-verdict",
-    "https://solpulsedata.duckdns.org/v1/stable-flows"
+    "https://solpulsedata.duckdns.org/v1/stable-flows",
+    "https://solpulsedata.duckdns.org/v1/gas"
   ]
 }

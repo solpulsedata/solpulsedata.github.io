@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolPulseData">
 <meta property="og:title" content="SolPulseData: pay-per-call data API for AI agents">
-<meta property="og:description" content="Pay-per-call data API for AI agents over x402: token risk checks, crypto prices and swap cost, US Treasury yields, FX, stablecoin supply and web pages as Markdown. 16 routes from $0.001 USDC on Solana, Base, Polygon or Arbitrum. No account, no API key.">
+<meta property="og:description" content="Pay-per-call data API for AI agents over x402: token risk checks, crypto prices and swap cost, US Treasury yields, FX, stablecoin supply and web pages as Markdown. 17 routes from $0.001 USDC on Solana, Base, Polygon or Arbitrum. No account, no API key.">
 <meta property="og:url" content="https://solpulsedata.github.io/">
 <meta property="og:image" content="https://solpulsedata.github.io/brand/og-banner.jpg?v=20261216">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="SolPulseData logo: a glowing sun with four colored data rings and a starship">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://solpulsedata.github.io/brand/og-banner.jpg?v=20261216">
-<meta name="description" content="Pay-per-call data API for AI agents over x402: token risk checks, crypto prices and swap cost, US Treasury yields, FX, stablecoin supply and web pages as Markdown. 16 routes from $0.001 USDC on Solana, Base, Polygon or Arbitrum. No account, no API key.">
+<meta name="description" content="Pay-per-call data API for AI agents over x402: token risk checks, crypto prices and swap cost, US Treasury yields, FX, stablecoin supply and web pages as Markdown. 17 routes from $0.001 USDC on Solana, Base, Polygon or Arbitrum. No account, no API key.">
 <style>
   :root {
     --bg: #0b0f14; --panel: #121821; --panel2: #18202b; --line: #243040;
@@ -94,10 +94,10 @@
   <div class="wrap">
     <div class="brand"><img class="brand-logo" src="/brand/logo-192.jpg?v=20261216" width="52" height="52" alt="SolPulseData logo"><span><b>SolPulseData</b> · x402 data API</span></div>
     <h1>Data your AI agent pays for per call</h1>
-    <p class="lede"><strong>16 HTTP routes for autonomous agents:</strong> check who controls a token, see what a swap will really cost, watch SOL, BTC, ETH and LINK, and read US Treasury yields, exchange rates, stablecoin supply or any public web page. You pay per request in USDC over <a href="https://www.x402.org/">x402</a>, from $0.001. No account, no API key, no subscription.</p>
+    <p class="lede"><strong>17 HTTP routes for autonomous agents:</strong> check who controls a token, see what a swap will really cost, compare gas fees on five chains, watch SOL, BTC, ETH and LINK, and read US Treasury yields, exchange rates, stablecoin supply or any public web page. You pay per request in USDC over <a href="https://www.x402.org/">x402</a>, from $0.001. No account, no API key, no subscription.</p>
     <ul class="pills" aria-label="Key facts">
       <li>x402 v2</li>
-      <li>16 routes</li>
+      <li>17 routes</li>
       <li>From $0.001 / call</li>
       <li>USDC on Solana, Base, Polygon, Arbitrum</li>
       <li>Free discovery: <code>/v1/discovery</code></li>
@@ -162,6 +162,11 @@
           <td><code>GET /v1/liquidity?symbol=ETH&amp;size_usd=5000&amp;side=buy</code></td><td class="price">$0.01</td>
           <td>Expected execution price, total cost (pool fee plus price impact), pool depth and best pool for your trade size. Excludes gas and MEV.</td>
           <td><strong>Pre-swap check:</strong> what will this trade really cost?</td>
+        </tr>
+        <tr>
+          <td><code>GET /v1/gas</code></td><td class="price">$0.001</td>
+          <td>What a transfer, a USDC transfer and a swap cost in USD on Ethereum, Base, Arbitrum, Polygon and Solana, cheapest first, with suggested fees. Estimates for typical transaction sizes.</td>
+          <td><strong>Cheapest chain:</strong> where should this transaction go?</td>
         </tr>
         <tr>
           <td><code>GET /v1/trade-brief?symbol=ETH</code></td><td class="price">$0.01</td>
@@ -403,7 +408,7 @@
 <section id="mcp">
   <div class="wrap">
     <h2>Use it from Claude, Cursor or any MCP client</h2>
-    <p class="sub"><code>solpulsedata-mcp</code> exposes all 16 paid routes as agent tools (<code>check_token_risk</code>, <code>get_trade_brief</code>, <code>get_crypto_price</code>, <code>get_crypto_levels</code>, <code>get_swap_cost</code>, <code>read_web_page</code> and ten more) plus a free <code>get_service_info</code>. It handles the 402 payment for you, in USDC on Base.</p>
+    <p class="sub"><code>solpulsedata-mcp</code> exposes 16 of the 17 paid routes as agent tools (not yet <code>/v1/gas</code>) (<code>check_token_risk</code>, <code>get_trade_brief</code>, <code>get_crypto_price</code>, <code>get_crypto_levels</code>, <code>get_swap_cost</code>, <code>read_web_page</code> and ten more) plus a free <code>get_service_info</code>. It handles the 402 payment for you, in USDC on Base.</p>
     <div class="codebox plain">
       <button class="copy" type="button">Copy</button>
 <pre>{
