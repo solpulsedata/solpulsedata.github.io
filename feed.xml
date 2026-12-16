@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>SolPulseData API updates</title>
+  <subtitle>New routes and changes to the SolPulseData pay-per-call API.</subtitle>
+  <id>https://solpulsedata.github.io/feed.xml</id>
+  <link rel="self" type="application/atom+xml" href="https://solpulsedata.github.io/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://solpulsedata.github.io/"/>
+  <updated>2026-12-16T08:20:37Z</updated>
+  <author><name>SolPulseData</name></author>
+  <entry>
+    <title>New route: /v1/gas</title>
+    <id>https://solpulsedata.github.io/feed.xml#2026-12-16-gas</id>
+    <link rel="alternate" type="text/html" href="https://solpulsedata.github.io/#endpoints"/>
+    <published>2026-12-16T08:20:37Z</published>
+    <updated>2026-12-16T08:20:37Z</updated>
+    <category term="new-route"/>
+    <summary>Compares what a transfer, a USDC transfer and a swap cost on Ethereum, Base, Arbitrum, Polygon and Solana, cheapest first. $0.001 per call.</summary>
+  </entry>
+  <entry>
+    <title>New routes: macro-pulse, url-markdown, token-verdict, stable-flows</title>
+    <id>https://solpulsedata.github.io/feed.xml#2026-12-16-batch2</id>
+    <link rel="alternate" type="text/html" href="https://solpulsedata.github.io/#endpoints"/>
+    <published>2026-12-16T00:34:33Z</published>
+    <updated>2026-12-16T00:34:33Z</updated>
+    <category term="new-route"/>
+    <summary>US Treasury yields, web pages as Markdown, token controls read from the chain, and USDC and USDT supply by chain. $0.002 to $0.005 per call.</summary>
+  </entry>
+  <entry>
+    <title>New routes: price, fx, x402-check, trade-brief</title>
+    <id>https://solpulsedata.github.io/feed.xml#2026-12-15-batch1</id>
+    <link rel="alternate" type="text/html" href="https://solpulsedata.github.io/#endpoints"/>
+    <published>2026-12-15T19:42:18Z</published>
+    <updated>2026-12-15T19:42:18Z</updated>
+    <category term="new-route"/>
+    <summary>Spot prices, exchange rates, a checker for x402 endpoints, and a one-call trade brief. $0.001 to $0.01 per call.</summary>
+  </entry>
+</feed>
